@@ -47,8 +47,20 @@
     });
     var g = $("#videoGrid"); g.innerHTML = "";
     window.FASTER_VIDEOS.filter(function (v) { return state.cat === "all" || v.cat === state.cat; }).forEach(function (v) {
-      var c = mk("article", "video"), th = mk("div", "thumb");
-      th.appendChild(mk("span", "play", "▶")); th.appendChild(mk("em", "soon", t("videos.soon")));
+      var c = mk("article", "video"), th;
+      if (v.file) {
+        th = mk("button", "thumb real"); th.type = "button"; th.setAttribute("aria-label", v.title[state.lang] || v.title.en);
+        if (v.poster) th.style.backgroundImage = "url(" + v.poster + ")";
+        th.appendChild(mk("span", "play", "▶"));
+        if (v.lang && v.lang !== state.lang) th.appendChild(mk("span", "badge-lang", t("videos.pt")));
+        th.onclick = function () {
+          var d = mk("div", "thumb vert"), vid = document.createElement("video");
+          vid.src = v.file; vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = "none";
+          if (v.poster) vid.poster = v.poster; d.appendChild(vid); th.replaceWith(d); vid.play && vid.play().catch(function () {});
+        };
+      } else {
+        th = mk("div", "thumb"); th.appendChild(mk("span", "play", "▶")); th.appendChild(mk("em", "soon", t("videos.soon")));
+      }
       c.appendChild(th); c.appendChild(mk("span", "cat", t("cat." + v.cat))); c.appendChild(mk("h3", "", v.title[state.lang] || v.title.en));
       g.appendChild(c);
     });
@@ -66,10 +78,15 @@
   }
   function renderContact() {
     var m = M(), ul = $("#contactList"); ul.innerHTML = "";
-    [["✉", m.email, "mailto:" + m.email], ["☎", m.phone, "tel:" + String(m.phone).replace(/\s/g, "")], ["⌖", m.address[state.lang] || m.address.en]].forEach(function (x) {
-      if (!x[1]) return; var li = mk("li"); li.appendChild(document.createTextNode(x[0] + " "));
+    var rows = [];
+    if (m.email) rows.push(["✉", m.email, "mailto:" + m.email]);
+    (m.phones || []).forEach(function (p) { rows.push(["☎", p, "tel:" + String(p).replace(/[^\d+]/g, "")]); });
+    var ad = m.address && (m.address[state.lang] || m.address.en); if (ad) rows.push(["⌖", ad]);
+    rows.forEach(function (x) {
+      var li = mk("li"); li.appendChild(document.createTextNode(x[0] + " "));
       if (x[2]) { var a = mk("a", "", x[1]); a.href = x[2]; li.appendChild(a); } else li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
     });
+    if (!rows.length) { var li0 = mk("li", "contact-soon", t("contact.soon")); ul.appendChild(li0); }
     var so = $("#socialList"); so.innerHTML = "";
     (m.socials || []).forEach(function (s) { if (!s.url) return; var a = mk("a", "chip", s.type); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; so.appendChild(a); });
     if (m.whatsapp) $("#waBtn").href = "https://wa.me/" + m.whatsapp;
@@ -82,6 +99,7 @@
     $("#regionBadge").textContent = t("badge") + ": " + M().name[state.lang];
     $("#year").textContent = new Date().getFullYear();
     $$("[data-feature]").forEach(function (el) { el.hidden = !has(el.getAttribute("data-feature")); });
+    $("#waBtn").hidden = !M().whatsapp;
     $("#buyBtn").setAttribute("href", has("stores") ? "#where" : "#contact");
     $("#whereNotice").hidden = !(location.hash === "#where" && !has("stores"));
     renderVideos(); renderStores(); renderContact();
@@ -101,7 +119,10 @@
     var miss = Array.prototype.some.call(form.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
     if (miss || !/^\S+@\S+\.\S+$/.test(v("email"))) { note.textContent = t("form.err"); note.className = "note err"; return; }
     var body = fields.map(function (f) { return v(f) && (f + ": " + v(f)); }).filter(Boolean).join("\n");
-    location.href = "mailto:" + M().email + "?subject=" + encodeURIComponent(subject + " – " + (v("company") || v("name"))) + "&body=" + encodeURIComponent(body);
+    var subj = subject + " – " + (v("company") || v("name")), m = M();
+    if (m.email) location.href = "mailto:" + m.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    else if (m.whatsapp) window.open("https://wa.me/" + m.whatsapp + "?text=" + encodeURIComponent(subj + "\n" + body), "_blank");
+    else { note.textContent = t("form.none"); note.className = "note err"; return; }
     note.textContent = t("form.ok"); note.className = "note";
   }
   $("#contactForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#formNote"), "FASTER", ["name", "email", "msg"]); });

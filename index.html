@@ -81,6 +81,7 @@
         <div>
           <p class="big" data-i18n="about.p1"></p>
           <p data-i18n="about.p2"></p>
+          <p class="quote" data-i18n="about.quote"></p>
         </div>
       </div>
       <div class="pillars">
@@ -91,7 +92,26 @@
       <p class="draft" data-i18n="draft"></p>
     </div>
   </section>
-  <svg class="divider" style="--from:#fffbea;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="yellow"/></svg>
+  <svg class="divider" style="--from:#fffbea;--to:#0b62c4" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="yellow"/></svg>
+
+  <!-- ONDE USAR · azul de apoio (referência: vídeo oficial) -->
+  <section id="uses" class="section env-sky">
+    <div class="wrap">
+      <p class="kicker" data-i18n="uses.kicker"></p>
+      <h2 data-i18n="uses.title"></h2>
+      <p class="sub" data-i18n="uses.sub"></p>
+      <ul class="uses">
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 24 8l18 16M12 21v19h24V21M20 40V28h8v12"/></svg></span><span data-i18n="u.home"></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="20" rx="2"/><path d="M17 40h14M24 30v10"/></svg></span><span data-i18n="u.office"></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18l3-9h28l3 9M7 18h34M9 18v22h30V18M19 40V28h10v12"/></svg></span><span data-i18n="u.shop"></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="24" r="10"/><circle cx="26" cy="24" r="5"/><path d="M9 9v11c0 3 4 3 4 0V9M11 9v31"/></svg></span><span data-i18n="u.rest"></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 21 24 11l19 10M10 21v19h28V21M19 40V29h10v11M24 11V5h6"/></svg></span><span data-i18n="u.school"></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="30" height="28"/><path d="M24 19v12M18 25h12M20 40v-6h8v6"/></svg></span><span data-i18n="u.hosp"></span></li>
+      </ul>
+      <p class="more" data-i18n="u.more"></p>
+    </div>
+  </section>
+  <svg class="divider" style="--from:#0b62c4;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="yellow"/></svg>
 
   <!-- GEL FASTER · estúdio escuro -->
   <section id="gel" class="section env-studio">
@@ -99,19 +119,23 @@
       <div class="product-stage">
         <div class="halo" aria-hidden="true"></div>
         <div class="ring" aria-hidden="true"></div>
-        <div class="product" role="img" aria-label="GEL FASTER">
-          <div class="product-ph"><b>FOTO OFICIAL</b><span data-i18n="gel.photo"></span></div>
-        </div>
+        <img class="product-img" src="assets/produto-gel.webp" alt="Embalagem do GEL FASTER Super Max Force, seringa de 10 gramas" width="408" height="590" loading="lazy" decoding="async">
+        <p class="photo-note" data-i18n="gel.photo"></p>
       </div>
       <div>
         <p class="kicker">SUPER MAX FORCE</p>
         <h2>GEL FASTER</h2>
+        <p class="sub light" data-i18n="gel.sub"></p>
         <p class="big" data-i18n="gel.lead"></p>
-        <div class="cards">
-          <article><h3 data-i18n="gel.c1t"></h3><p data-i18n="gel.c1p"></p></article>
-          <article><h3 data-i18n="gel.c2t"></h3><p data-i18n="gel.c2p"></p></article>
-          <article><h3 data-i18n="gel.c3t"></h3><p data-i18n="gel.c3p"></p></article>
-        </div>
+        <ul class="tags">
+          <li data-i18n="t.fast"></li><li data-i18n="t.quiet"></li><li data-i18n="t.strong"></li><li data-i18n="t.clean"></li><li data-i18n="t.easy"></li>
+        </ul>
+        <div class="days"><span class="num">3</span><span class="lab" data-i18n="gel.days"></span><span class="dn" data-i18n="gel.daysnote"></span></div>
+        <h3 class="advt" data-i18n="gel.advt"></h3>
+        <ul class="adv">
+          <li data-i18n="adv.1"></li><li data-i18n="adv.2"></li><li data-i18n="adv.3"></li><li data-i18n="adv.4"></li><li data-i18n="adv.5"></li><li data-i18n="adv.6"></li><li data-i18n="adv.7"></li>
+        </ul>
+        <p class="facts" data-i18n="gel.facts"></p>
         <p class="draft light" data-i18n="gel.draft"></p>
       </div>
     </div>
@@ -175,7 +199,16 @@
       </form>
     </div>
   </section>
-  <svg class="divider" style="--from:#fedf04;--to:#ffffff" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/></svg>
+  <svg class="divider" style="--from:#fedf04;--to:#0e0e0e" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="red"/></svg>
+
+  <!-- FAIXA DE AÇÃO · frases do vídeo oficial -->
+  <section class="band">
+    <div class="wrap band-in">
+      <p class="band-t"><span data-i18n="band.t1"></span> <em data-i18n="band.t2"></em></p>
+      <a class="btn buy" href="#contact" data-i18n="band.cta"></a>
+    </div>
+  </section>
+  <svg class="divider" style="--from:#0e0e0e;--to:#ffffff" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="yellow"/></svg>
 
   <!-- CONTACTOS · claro simples -->
   <section id="contact" class="section env-contact">

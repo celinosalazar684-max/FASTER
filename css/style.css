@@ -190,3 +190,55 @@ h1 span{display:inline-block}
 }
 @media (max-width:430px){.switch button{padding:8px 9px}.logo img{height:42px}}
 @media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v4: conteúdo do vídeo oficial ===== */
+:root{--sky:#1e96f0;--sky-deep:#0b62c4}
+.quote{margin:1.2em 0 0;font:italic 900 clamp(1.6rem,3vw,2.2rem)/1.05 var(--display);text-transform:uppercase;color:var(--red)}
+.sub.light{color:#c9c9c9;margin-bottom:1rem}
+
+/* Onde usar: azul de apoio, ícones em círculos como no vídeo */
+.env-sky{color:#fff;overflow:hidden;background:
+  repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.07) 0 5deg,transparent 5deg 15deg),
+  linear-gradient(180deg,var(--sky-deep),var(--sky))}
+.env-sky .kicker{color:var(--yellow)}.env-sky .sub{color:#e3f1ff}
+.uses{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:20px 14px}
+.uses li{display:grid;justify-items:center;gap:12px;text-align:center;font:700 1.15rem/1.1 var(--display);letter-spacing:var(--track-ui);text-transform:uppercase}
+.uses .ico{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.uses svg{width:54px;height:54px;fill:none;stroke:var(--sky-deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.more{margin:34px 0 0;font:italic 900 clamp(1.4rem,2.6vw,2rem)/1.05 var(--display);text-transform:uppercase;color:var(--yellow)}
+
+/* GEL: produto real (imagem do vídeo, baixa resolução) */
+.product-img{position:relative;display:block;width:min(66%,320px);height:auto;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}
+.photo-note{position:absolute;bottom:0;left:0;right:0;margin:0 auto;text-align:center;font-size:.78rem;color:#8d8d8d;font-style:italic}
+.tags{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:10px 22px}
+.tags li{display:flex;align-items:center;gap:8px;font:italic 800 1.35rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tags li:before{content:"✔";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);font:700 .8rem/1 var(--body);font-style:normal}
+.days{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:6px 0 26px;padding:16px 20px;border-radius:16px;background:rgba(30,150,240,.14);border:2px solid rgba(30,150,240,.5)}
+.days .num{font:italic 900 5.4rem/.8 var(--display);color:#fff;text-shadow:4px 4px 0 var(--sky)}
+.days .lab{font:italic 900 2.4rem/1 var(--display);color:#fff;text-shadow:3px 3px 0 var(--sky)}
+.days .dn{flex-basis:100%;font-size:.8rem;color:#a7c7e6;font-style:italic}
+.advt{color:var(--yellow);margin:0 0 .5em;font-size:1.45rem}
+.adv{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;font-size:1rem}
+.adv li{padding-left:22px;position:relative}.adv li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+.facts{margin:0 0 6px;font-weight:600;color:#fff;font-size:.95rem}
+
+/* Faixa de ação */
+.band{background:var(--black);color:#fff;padding:54px 0}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.band-t{margin:0;max-width:none;font:italic 900 clamp(1.9rem,4.4vw,3.4rem)/.98 var(--display);text-transform:uppercase}
+.band-t em{font-style:italic;color:var(--yellow)}
+.band .btn.buy{font-size:1.2rem;padding:15px 28px}
+
+/* Vídeos reais */
+.thumb.real{padding:0;border:0;cursor:pointer;background:#000 center/cover no-repeat;width:100%}
+.thumb video,.thumb iframe{width:100%;height:100%;object-fit:contain;background:#000;border:0}
+.badge-lang{position:absolute;right:8px;top:8px;background:var(--yellow);color:var(--ink);font:700 .85rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.contact-soon{margin:0 0 16px;color:var(--muted);font-style:italic}
+
+@media (max-width:860px){
+  .uses{grid-template-columns:repeat(3,1fr)}.uses .ico{width:84px;height:84px}.uses svg{width:44px;height:44px}
+  .days .num{font-size:4.4rem}.band-in{align-items:flex-start}
+}
+.env-studio .kicker{color:var(--yellow)}
+.thumb.real{background-size:contain;background-color:#2aa0f5}
+.thumb.vert{aspect-ratio:9/16;max-height:78vh}
