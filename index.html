@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FASTER – Gel contra baratas</title>
 <meta name="description" content="FASTER – First Choice. Gel contra baratas em Moçambique e na África do Sul.">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="assets/logo-yellow.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -41,11 +41,10 @@
 </header>
 
 <main>
-  <!-- HOME · ambiente: amarelo energético -->
+  <!-- HOME · amarelo energético · única secção com movimento -->
   <section class="hero env-yellow" id="home">
     <div class="rays" aria-hidden="true"></div>
     <div class="lines" aria-hidden="true"></div>
-    <div class="flash" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="region-tag"><span id="regionBadge"></span></p>
@@ -61,45 +60,50 @@
         </ul>
         <a class="btn red" href="#gel"><span data-i18n="hero.cta"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="hero-mascot"><div class="stage" data-stage="home" role="img" aria-label="Mascote FASTER"><img class="" src="assets/mascot/pose8.webp" alt="" width="355" height="481" style="--w:355;--hx:170.6" data-pose="8" decoding="async"><img class="" src="assets/mascot/pose2.webp" alt="" width="412" height="386" style="--w:412;--hx:200.8" data-pose="2" decoding="async"><img class="" src="assets/mascot/pose5.webp" alt="" width="350" height="517" style="--w:350;--hx:120.4" data-pose="5" decoding="async"><img class="final" src="assets/mascot/pose3.webp" alt="" width="342" height="493" style="--w:342;--hx:176.6" data-pose="3" decoding="async"></div><div class="dust" aria-hidden="true"></div><div class="streak" aria-hidden="true"></div></div>
+      <div class="hero-mascot" id="heroMascot">
+        <div class="mascot-move">
+          <img class="mascot-img" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 80vw, 430px" alt="Mascote FASTER com o polegar para cima" width="998" height="1536" fetchpriority="high">
+        </div>
+      </div>
     </div>
   </section>
-  <svg class="divider" style="--from:#ffc800;--to:#fffdf5" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
+  <svg class="divider" style="--from:#ffc400;--to:#fffbea" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
 
-  <!-- CONHEÇA A FASTER · ambiente: claro institucional -->
+  <!-- CONHEÇA A FASTER · claro institucional -->
   <section id="about" class="section env-light">
     <div class="soft-blob" aria-hidden="true"></div>
-    <div class="wrap two">
-      <div class="rv">
-        <p class="kicker" data-i18n="about.kicker"></p>
-        <h2 data-i18n="about.title"></h2>
-        <p class="big" data-i18n="about.p1"></p>
-        <p data-i18n="about.p2"></p>
-        <div class="pillars">
-          <article><h3 data-i18n="about.m"></h3><p data-i18n="about.mp"></p></article>
-          <article><h3 data-i18n="about.v"></h3><p data-i18n="about.vp"></p></article>
-          <article><h3 data-i18n="about.val"></h3><p data-i18n="about.valp"></p></article>
+    <div class="wrap">
+      <div class="two top">
+        <div>
+          <p class="kicker" data-i18n="about.kicker"></p>
+          <h2 data-i18n="about.title"></h2>
         </div>
-        <p class="draft" data-i18n="draft"></p>
+        <div>
+          <p class="big" data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+        </div>
       </div>
-      <div class="about-mascot"><div class="stage" data-stage="about" role="img" aria-label="Mascote FASTER"><img class="" src="assets/mascot/pose5.webp" alt="" width="350" height="517" style="--w:350;--hx:120.4" data-pose="5" decoding="async"><img class="final" src="assets/mascot/pose3.webp" alt="" width="342" height="493" style="--w:342;--hx:176.6" data-pose="3" decoding="async"></div></div>
+      <div class="pillars">
+        <article><h3 data-i18n="about.m"></h3><p data-i18n="about.mp"></p></article>
+        <article><h3 data-i18n="about.v"></h3><p data-i18n="about.vp"></p></article>
+        <article><h3 data-i18n="about.val"></h3><p data-i18n="about.valp"></p></article>
+      </div>
+      <p class="draft" data-i18n="draft"></p>
     </div>
   </section>
-  <svg class="divider" style="--from:#fffdf5;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="yellow"/></svg>
+  <svg class="divider" style="--from:#fffbea;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="yellow"/></svg>
 
-  <!-- GEL FASTER · ambiente: estúdio escuro -->
+  <!-- GEL FASTER · estúdio escuro -->
   <section id="gel" class="section env-studio">
     <div class="wrap two">
-      <div class="product-stage" data-stage="product">
+      <div class="product-stage">
         <div class="halo" aria-hidden="true"></div>
         <div class="ring" aria-hidden="true"></div>
-        <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="product" id="product" role="img" aria-label="GEL FASTER">
+        <div class="product" role="img" aria-label="GEL FASTER">
           <div class="product-ph"><b>FOTO OFICIAL</b><span data-i18n="gel.photo"></span></div>
-          <div class="gloss" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="rv">
+      <div>
         <p class="kicker">SUPER MAX FORCE</p>
         <h2>GEL FASTER</h2>
         <p class="big" data-i18n="gel.lead"></p>
@@ -114,24 +118,24 @@
   </section>
   <svg class="divider" data-feature="videos" style="--from:#0b0b0b;--to:#17181a" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
 
-  <!-- VÍDEOS · ambiente: grafite, área de multimédia -->
+  <!-- VÍDEOS · grafite -->
   <section id="videos" class="section env-media" data-feature="videos">
     <div class="wrap">
-      <p class="kicker rv" data-i18n="videos.kicker"></p>
-      <h2 class="rv" data-i18n="videos.title"></h2>
-      <p class="sub rv" data-i18n="videos.sub"></p>
+      <p class="kicker" data-i18n="videos.kicker"></p>
+      <h2 data-i18n="videos.title"></h2>
+      <p class="sub" data-i18n="videos.sub"></p>
       <div class="chips" id="videoChips" role="group" aria-label="Categorias"></div>
       <div class="video-grid" id="videoGrid"></div>
     </div>
   </section>
-  <svg class="divider" data-feature="stores" style="--from:#17181a;--to:#f4f3ee" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v10H0Z" class="to"/></svg>
+  <svg class="divider" data-feature="stores" style="--from:#17181a;--to:#f3f1e8" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v10H0Z" class="to"/></svg>
 
-  <!-- ONDE ENCONTRAR · ambiente: funcional claro (só Moçambique) -->
+  <!-- ONDE ENCONTRAR · funcional (só Moçambique) -->
   <section id="where" class="section env-func" data-feature="stores">
     <div class="wrap">
-      <p class="kicker rv" data-i18n="where.kicker"></p>
-      <h2 class="rv" data-i18n="where.title"></h2>
-      <p class="sub rv" data-i18n="where.sub"></p>
+      <p class="kicker" data-i18n="where.kicker"></p>
+      <h2 data-i18n="where.title"></h2>
+      <p class="sub" data-i18n="where.sub"></p>
       <div class="finder">
         <div class="filters">
           <label for="fProv"><span data-i18n="where.prov"></span><select id="fProv"></select></label>
@@ -140,7 +144,6 @@
           <p class="disc" data-i18n="where.disc"></p>
         </div>
         <div class="map" role="img" aria-label="Mapa"><div class="map-ph"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span data-i18n="where.map"></span></div></div>
-        <div class="finder-pose"><img class="pose" src="assets/mascot/pose4.webp" alt="" width="346" height="493" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </section>
@@ -148,19 +151,19 @@
     <div class="wrap narrow"><h2 data-i18n="where.nt"></h2><p class="sub" data-i18n="where.np"></p>
       <a class="btn red" href="#contact" data-i18n="where.cta"></a></div>
   </section>
-  <svg class="divider" data-feature="partner" style="--from:#f4f3ee;--to:#ffe100" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="black"/></svg>
+  <svg class="divider" data-feature="partner" style="--from:#f3f1e8;--to:#fedf04" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="black"/></svg>
 
-  <!-- SEJA NOSSO PARCEIRO · ambiente: amarelo plano + preto -->
+  <!-- SEJA NOSSO PARCEIRO · amarelo plano + preto -->
   <section id="partner" class="section env-partner" data-feature="partner">
     <div class="wrap two">
-      <div class="rv">
+      <div>
         <p class="kicker" data-i18n="partner.kicker"></p>
         <h2 data-i18n="partner.title"></h2>
         <p class="big" data-i18n="partner.lead"></p>
         <ul class="ticks"><li data-i18n="partner.b1"></li><li data-i18n="partner.b2"></li><li data-i18n="partner.b3"></li></ul>
-        <div class="thumbs"><img class="pose" src="assets/mascot/thumbs.webp" alt="" width="741" height="1140" loading="lazy" decoding="async"></div>
+        <div class="thumbs"><img src="assets/mascote-3d-640.webp" alt="" width="624" height="960" loading="lazy" decoding="async"></div>
       </div>
-      <form class="form rv" id="partnerForm" novalidate>
+      <form class="form" id="partnerForm" novalidate>
         <label for="pCompany"><span data-i18n="pf.company"></span><input id="pCompany" name="company" required></label>
         <label for="pName"><span data-i18n="pf.name"></span><input id="pName" name="name" required></label>
         <label for="pEmail"><span data-i18n="pf.email"></span><input id="pEmail" name="email" type="email" required></label>
@@ -172,12 +175,12 @@
       </form>
     </div>
   </section>
-  <svg class="divider" style="--from:#ffe100;--to:#ffffff" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/></svg>
+  <svg class="divider" style="--from:#fedf04;--to:#ffffff" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/></svg>
 
-  <!-- CONTACTOS · ambiente: claro simples -->
+  <!-- CONTACTOS · claro simples -->
   <section id="contact" class="section env-contact">
     <div class="wrap two">
-      <div class="rv">
+      <div>
         <p class="kicker" data-i18n="contact.kicker"></p>
         <h2 data-i18n="contact.title"></h2>
         <p class="sub" data-i18n="contact.sub"></p>
@@ -185,16 +188,13 @@
         <div class="social" id="socialList"></div>
         <a class="btn wa" data-feature="whatsapp" id="waBtn" target="_blank" rel="noopener" data-i18n="contact.wa"></a>
       </div>
-      <div class="contact-side rv">
-        <form class="form light" id="contactForm" novalidate>
-          <label for="cName"><span data-i18n="form.name"></span><input id="cName" name="name" required></label>
-          <label for="cEmail"><span data-i18n="form.email"></span><input id="cEmail" name="email" type="email" required></label>
-          <label for="cMsg"><span data-i18n="form.msg"></span><textarea id="cMsg" name="msg" rows="4" required></textarea></label>
-          <button class="btn red" type="submit" data-i18n="form.send"></button>
-          <p class="note" id="formNote" role="status"></p>
-        </form>
-        <div class="wave"><img class="pose" src="assets/mascot/pose7.webp" alt="" width="343" height="517" loading="lazy" decoding="async"></div>
-      </div>
+      <form class="form light" id="contactForm" novalidate>
+        <label for="cName"><span data-i18n="form.name"></span><input id="cName" name="name" required></label>
+        <label for="cEmail"><span data-i18n="form.email"></span><input id="cEmail" name="email" type="email" required></label>
+        <label for="cMsg"><span data-i18n="form.msg"></span><textarea id="cMsg" name="msg" rows="4" required></textarea></label>
+        <button class="btn red" type="submit" data-i18n="form.send"></button>
+        <p class="note" id="formNote" role="status"></p>
+      </form>
     </div>
   </section>
 </main>

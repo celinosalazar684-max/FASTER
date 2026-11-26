@@ -109,15 +109,12 @@
 
   document.documentElement.classList.add("js");
   if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .1 });
-    $$(".rv").forEach(function (el) { io.observe(el); });
     var links = {}; $$(".nav a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { $$(".nav a").forEach(function (a) { a.classList.toggle("on", false); }); links[e.target.id].classList.toggle("on", true); } });
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main section[id]").forEach(function (s) { so.observe(s); });
   }
-  setTimeout(function () { $$(".rv").forEach(function (el) { el.classList.add("in"); }); }, 5000);
 
   var sm = store.get("faster.market"); if (sm && R[sm]) state.market = sm;
   state.lang = pickLang(state.market, store.get("faster.lang") || R[state.market].defaultLang);
