@@ -1,144 +1,127 @@
 (function () {
-  var R = window.FASTER_REGIONS, T = window.FASTER_I18N;
+  var R = window.FASTER_REGIONS, T = window.FASTER_I18N, DEF = window.FASTER_DEFAULT_MARKET;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return document.querySelectorAll(s); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var state = { region: "OTHER", lang: "en" };
-  var $ = function (s) { return document.querySelector(s); };
-  var $$ = function (s) { return document.querySelectorAll(s); };
-
-  function browserLang() { return (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt" : "en"; }
+  var state = { market: DEF, lang: R[DEF].defaultLang, cat: "all" };
   function t(k) { return (T[state.lang] && T[state.lang][k]) || k; }
-  function has(f) { return R[state.region].features.indexOf(f) !== -1; }
+  function M() { return R[state.market]; }
+  function has(f) { return M().features.indexOf(f) !== -1; }
+  function mk(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
-  // ---- Deteção do país pelo IP (com tempo limite e alternativa) ----
-  function detectRegion() {
-    var saved = store.get("faster.region");
-    if (saved && R[saved]) return Promise.resolve(saved);
-    var eps = window.FASTER_GEO_ENDPOINTS.slice();
-    function next() {
-      if (!eps.length) return Promise.resolve(null);
-      var ep = eps.shift(), ctl = new AbortController();
-      var timer = setTimeout(function () { ctl.abort(); }, 3500);
-      return fetch(ep.url, { signal: ctl.signal }).then(function (r) { return r.json(); })
-        .then(function (d) { clearTimeout(timer); var c = (ep.pick(d) || "").toUpperCase(); return c ? (R[c] ? c : "OTHER") : next(); })
-        .catch(function () { clearTimeout(timer); return next(); });
-    }
-    return next();
-  }
-
-  function applyFeatures() {
-    $$("[data-feature]").forEach(function (el) { el.hidden = !has(el.getAttribute("data-feature")); });
-    $("#buyBtn").setAttribute("href", has("stores") ? "#where" : "#contact");
-  }
-
-  function renderVideos() {
-    var grid = $("#videoGrid"); grid.innerHTML = "";
-    R[state.region].videos.forEach(function (v) {
-      var card = document.createElement("div"); card.className = "video rv in";
-      var title = v.title[state.lang] || v.title.en;
-      if (v.youtube) {
-        var b = document.createElement("button"); b.className = "play"; b.setAttribute("aria-label", title);
-        b.style.backgroundImage = "url(https://i.ytimg.com/vi/" + v.youtube + "/hqdefault.jpg)";
-        b.innerHTML = "<span>▶</span>";
-        b.onclick = function () {
-          var f = document.createElement("iframe");
-          f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube) + "?autoplay=1&hl=" + state.lang;
-          f.title = title; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
-          b.replaceWith(f);
-        };
-        card.appendChild(b);
-      } else {
-        var s = document.createElement("div"); s.className = "soon"; s.textContent = t("videos.soon"); card.appendChild(s);
-      }
-      var p = document.createElement("p"); p.textContent = title; card.appendChild(p);
-      grid.appendChild(card);
-    });
-  }
-
-  function renderStores() {
-    var box = $("#storeList"), r = R[state.region]; box.innerHTML = "";
-    if (!r.stores.length) {
-      var e = document.createElement("div"); e.className = "empty";
-      var p = document.createElement("p"); p.textContent = t("where.empty"); e.appendChild(p);
-      var a = document.createElement("a"); a.className = "btn red"; a.href = "#contact"; a.textContent = t("where.cta"); e.appendChild(a);
-      box.appendChild(e); return;
-    }
-    r.stores.forEach(function (s) {
-      var d = document.createElement("div"); d.className = "store";
-      [["h3", s.name], ["p", s.city], ["p", s.address], ["p", s.phone]].forEach(function (x) {
-        if (!x[1]) return; var n = document.createElement(x[0]); n.textContent = x[1]; d.appendChild(n);
-      });
-      box.appendChild(d);
-    });
-  }
-
-  function renderContact() {
-    var r = R[state.region], ul = $("#contactList"); ul.innerHTML = "";
-    [["✉", r.email, "mailto:" + r.email], ["☎", r.phone, "tel:" + r.phone.replace(/\s/g, "")], ["⌖", r.address[state.lang] || r.address.en]]
-      .forEach(function (x) {
-        var li = document.createElement("li");
-        li.appendChild(document.createTextNode(x[0] + " "));
-        if (x[2]) { var a = document.createElement("a"); a.href = x[2]; a.textContent = x[1]; li.appendChild(a); }
-        else li.appendChild(document.createTextNode(x[1]));
-        ul.appendChild(li);
-      });
-    if (r.whatsapp) $("#waBtn").href = "https://wa.me/" + r.whatsapp;
-  }
-
-  function render() {
-    document.documentElement.lang = state.lang;
-    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
-    $$(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === state.lang); });
-    $$(".region-switch button").forEach(function (b) { b.classList.toggle("on", b.dataset.region === state.region); });
-    $("#regionBadge").textContent = t("badge") + ": " + (R[state.region].name[state.lang] || "");
-    $("#year").textContent = new Date().getFullYear();
-    applyFeatures(); renderVideos(); renderStores(); renderContact();
-  }
-
+  /* ---------- Mercado e idioma (independentes) ---------- */
+  function pickLang(market, wanted) { return R[market].langs.indexOf(wanted) !== -1 ? wanted : R[market].defaultLang; }
   function setLang(l) { state.lang = l; store.set("faster.lang", l); render(); }
-  function setRegion(c, manual) {
-    state.region = c; if (manual) store.set("faster.region", c);
-    var saved = store.get("faster.lang");
-    // Idioma: escolha manual > idioma da região (ao mudar de região à mão) > navegador
-    state.lang = saved && !manual ? saved : (R[c].lang || saved || browserLang());
-    if (manual) store.set("faster.lang", state.lang);
+  function setMarket(m, manual) {
+    state.market = m; if (manual) store.set("faster.market", m);
+    state.lang = pickLang(m, store.get("faster.lang") || R[m].defaultLang);   // idioma escolhido pelo visitante tem prioridade
     render();
   }
 
-  $$(".lang button").forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
-  $$(".region-switch button").forEach(function (b) { b.onclick = function () { setRegion(b.dataset.region, true); }; });
+  /* ---------- Sugestão de país: só sugere, nunca redirecciona ---------- */
+  function suggest() {
+    if (store.get("faster.market") || !window.FASTER_GEO_URL || !window.fetch) return;
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 2500);
+    fetch(window.FASTER_GEO_URL, { signal: ctl && ctl.signal, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        clearTimeout(tm); var c = String((d && d.country) || "").toUpperCase();
+        if (!R[c] || c === state.market) return;
+        var bar = $("#suggest");
+        $("#suggestText").textContent = t("sug.to").replace(/\{c\}/g, R[c].name[state.lang]);
+        $("#suggestYes").textContent = t("sug.yes"); $("#suggestNo").textContent = t("sug.no");
+        $("#suggestYes").onclick = function () { bar.hidden = true; setMarket(c, true); };
+        $("#suggestNo").onclick = function () { bar.hidden = true; store.set("faster.market", state.market); };
+        bar.hidden = false;
+      }).catch(function () {});
+  }
+
+  /* ---------- Render ---------- */
+  function renderVideos() {
+    var cats = ["all", "use", "product", "prevent", "faq", "promo"], box = $("#videoChips"); box.innerHTML = "";
+    cats.forEach(function (c) {
+      var b = mk("button", "chip" + (state.cat === c ? " on" : ""), t("cat." + c)); b.type = "button"; b.setAttribute("aria-pressed", state.cat === c);
+      b.onclick = function () { state.cat = c; renderVideos(); }; box.appendChild(b);
+    });
+    var g = $("#videoGrid"); g.innerHTML = "";
+    window.FASTER_VIDEOS.filter(function (v) { return state.cat === "all" || v.cat === state.cat; }).forEach(function (v) {
+      var c = mk("article", "video"), th = mk("div", "thumb");
+      th.appendChild(mk("span", "play", "▶")); th.appendChild(mk("em", "soon", t("videos.soon")));
+      c.appendChild(th); c.appendChild(mk("span", "cat", t("cat." + v.cat))); c.appendChild(mk("h3", "", v.title[state.lang] || v.title.en));
+      g.appendChild(c);
+    });
+  }
+  function renderStores() {
+    var m = M(), sel = $("#fProv"), cur = sel.value; sel.innerHTML = "";
+    var o = mk("option", "", t("where.all")); o.value = ""; sel.appendChild(o);
+    m.provinces.forEach(function (p) { var e = mk("option", "", p); e.value = p; sel.appendChild(e); }); sel.value = cur;
+    var city = $("#fCity").value.trim().toLowerCase(), box = $("#storeList"); box.innerHTML = "";
+    var list = m.stores.filter(function (s) { return s.verified && (!sel.value || s.province === sel.value) && (!city || (s.city || "").toLowerCase().indexOf(city) !== -1); });
+    if (!list.length) {
+      var e = mk("div", "empty"); e.appendChild(mk("p", "", t("where.empty"))); var a = mk("a", "btn red", t("where.cta")); a.href = "#contact"; e.appendChild(a); box.appendChild(e); return;
+    }
+    list.forEach(function (s) { var d = mk("div", "store"); d.appendChild(mk("h3", "", s.name)); [s.city, s.address, s.phone].forEach(function (x) { if (x) d.appendChild(mk("p", "", x)); }); box.appendChild(d); });
+  }
+  function renderContact() {
+    var m = M(), ul = $("#contactList"); ul.innerHTML = "";
+    [["✉", m.email, "mailto:" + m.email], ["☎", m.phone, "tel:" + String(m.phone).replace(/\s/g, "")], ["⌖", m.address[state.lang] || m.address.en]].forEach(function (x) {
+      if (!x[1]) return; var li = mk("li"); li.appendChild(document.createTextNode(x[0] + " "));
+      if (x[2]) { var a = mk("a", "", x[1]); a.href = x[2]; li.appendChild(a); } else li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
+    });
+    var so = $("#socialList"); so.innerHTML = "";
+    (m.socials || []).forEach(function (s) { if (!s.url) return; var a = mk("a", "chip", s.type); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; so.appendChild(a); });
+    if (m.whatsapp) $("#waBtn").href = "https://wa.me/" + m.whatsapp;
+  }
+  function render() {
+    document.documentElement.lang = state.lang;
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-lang]").forEach(function (b) { b.classList.toggle("on", b.dataset.lang === state.lang); b.hidden = M().langs.indexOf(b.dataset.lang) === -1; });
+    $$("[data-region]").forEach(function (b) { b.classList.toggle("on", b.dataset.region === state.market); });
+    $("#regionBadge").textContent = t("badge") + ": " + M().name[state.lang];
+    $("#year").textContent = new Date().getFullYear();
+    $$("[data-feature]").forEach(function (el) { el.hidden = !has(el.getAttribute("data-feature")); });
+    $("#buyBtn").setAttribute("href", has("stores") ? "#where" : "#contact");
+    $("#whereNotice").hidden = !(location.hash === "#where" && !has("stores"));
+    renderVideos(); renderStores(); renderContact();
+  }
+
+  $$("[data-lang]").forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
+  $$("[data-region]").forEach(function (b) { b.onclick = function () { setMarket(b.dataset.region, true); }; });
+  $("#fProv").addEventListener("change", renderStores); $("#fCity").addEventListener("input", renderStores);
+  window.addEventListener("hashchange", render);
 
   var burger = $("#burger"), nav = $("#nav");
   burger.onclick = function () { var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
-  nav.addEventListener("click", function () { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
+  nav.addEventListener("click", function () { nav.classList.toggle("open", false); burger.setAttribute("aria-expanded", "false"); });
 
-  function mail(form, noteEl, subject, lines) {
+  function mail(form, note, subject, fields) {
     var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
-    var req = Array.prototype.some.call(form.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
-    if (req || !/^\S+@\S+\.\S+$/.test(v("email"))) { noteEl.textContent = t("form.err"); noteEl.className = "note err"; return; }
-    var body = lines.map(function (l) { return v(l) && (l + ": " + v(l)); }).filter(Boolean).join("\n");
-    location.href = "mailto:" + R[state.region].email + "?subject=" + encodeURIComponent(subject + " – " + (v("company") || v("name"))) + "&body=" + encodeURIComponent(body);
-    noteEl.textContent = t("form.ok"); noteEl.className = "note";
+    var miss = Array.prototype.some.call(form.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
+    if (miss || !/^\S+@\S+\.\S+$/.test(v("email"))) { note.textContent = t("form.err"); note.className = "note err"; return; }
+    var body = fields.map(function (f) { return v(f) && (f + ": " + v(f)); }).filter(Boolean).join("\n");
+    location.href = "mailto:" + M().email + "?subject=" + encodeURIComponent(subject + " – " + (v("company") || v("name"))) + "&body=" + encodeURIComponent(body);
+    note.textContent = t("form.ok"); note.className = "note";
   }
   $("#contactForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#formNote"), "FASTER", ["name", "email", "msg"]); });
   $("#partnerForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#partnerNote"), "FASTER Partner", ["company", "name", "email", "phone", "type", "city"]); });
 
-  // Realce do menu e animação de entrada ao rolar
   document.documentElement.classList.add("js");
   if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .1 });
     $$(".rv").forEach(function (el) { io.observe(el); });
     var links = {}; $$(".nav a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
     var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { $$(".nav a").forEach(function (a) { a.classList.remove("on"); }); links[e.target.id].classList.add("on"); } });
+      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { $$(".nav a").forEach(function (a) { a.classList.toggle("on", false); }); links[e.target.id].classList.toggle("on", true); } });
     }, { rootMargin: "-45% 0px -50% 0px" });
     $$("main section[id]").forEach(function (s) { so.observe(s); });
   }
-  setTimeout(function () { $$(".rv").forEach(function (el) { el.classList.add("in"); }); }, 6000);
+  setTimeout(function () { $$(".rv").forEach(function (el) { el.classList.add("in"); }); }, 5000);
 
-  state.lang = store.get("faster.lang") || browserLang();
+  var sm = store.get("faster.market"); if (sm && R[sm]) state.market = sm;
+  state.lang = pickLang(state.market, store.get("faster.lang") || R[state.market].defaultLang);
   render();
-  detectRegion().then(function (c) { if (c) setRegion(c, false); });
+  if (window.FasterMotion) FasterMotion.init();
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(suggest);
 })();
