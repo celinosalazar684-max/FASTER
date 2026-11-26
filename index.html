@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster – Baratas Shell</title>
+<meta name="description" content="Faster – Baratas Shell. Moçambique & South Africa.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Faster"><span class="logo-mark">F</span>Faster</a>
+    <nav class="nav" id="nav">
+      <a href="#product" data-i18n="nav.product"></a>
+      <a href="#benefits" data-i18n="nav.benefits"></a>
+      <a href="#videos" data-feature="videos" data-i18n="nav.videos"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#contact" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="pt">PT</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span id="regionBadge"></span></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="btn primary" href="#contact" data-i18n="hero.cta1"></a>
+          <a class="btn ghost" href="#product" data-i18n="hero.cta2"></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shell-art"><span>Baratas<br>Shell</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stat-grid">
+      <div><strong>2</strong><span data-i18n="stats.markets"></span></div>
+      <div><strong>100%</strong><span data-i18n="stats.quality"></span></div>
+      <div><strong>24h</strong><span data-i18n="stats.reply"></span></div>
+    </div>
+  </section>
+
+  <section id="product" class="section">
+    <div class="wrap">
+      <h2 data-i18n="product.title"></h2>
+      <p class="sub" data-i18n="product.sub"></p>
+      <div class="cards">
+        <article class="card"><div class="ico">◆</div><h3 data-i18n="product.c1t"></h3><p data-i18n="product.c1p"></p></article>
+        <article class="card"><div class="ico">⚡</div><h3 data-i18n="product.c2t"></h3><p data-i18n="product.c2p"></p></article>
+        <article class="card"><div class="ico">✔</div><h3 data-i18n="product.c3t"></h3><p data-i18n="product.c3p"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits" class="section alt">
+    <div class="wrap">
+      <h2 data-i18n="benefits.title"></h2>
+      <ul class="ticks">
+        <li data-i18n="benefits.b1"></li>
+        <li data-i18n="benefits.b2"></li>
+        <li data-i18n="benefits.b3"></li>
+        <li data-i18n="benefits.b4"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="videos" class="section" data-feature="videos">
+    <div class="wrap">
+      <h2 data-i18n="videos.title"></h2>
+      <p class="sub" data-i18n="videos.sub"></p>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <section id="about" class="section alt">
+    <div class="wrap narrow">
+      <h2 data-i18n="about.title"></h2>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 data-i18n="contact.title"></h2>
+        <p class="sub" data-i18n="contact.sub"></p>
+        <ul class="contact-list" id="contactList"></ul>
+        <div class="pay" data-feature="mpesa"><span class="chip">M-Pesa</span><span class="chip">e-Mola</span><span class="chip">mKesh</span></div>
+        <div class="pay" data-feature="eft"><span class="chip">EFT</span><span class="chip">Card</span><span class="chip">SnapScan</span></div>
+        <a class="btn wa" data-feature="whatsapp" id="waBtn" target="_blank" rel="noopener" data-i18n="contact.wa"></a>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <label><span data-i18n="form.name"></span><input name="name" required></label>
+        <label><span data-i18n="form.email"></span><input name="email" type="email" required></label>
+        <label><span data-i18n="form.phone"></span><input name="phone" type="tel"></label>
+        <label data-feature="quote"><span data-i18n="form.qty"></span><input name="qty" placeholder="e.g. 500"></label>
+        <label><span data-i18n="form.msg"></span><textarea name="msg" rows="4" required></textarea></label>
+        <button class="btn primary" type="submit" data-i18n="form.send"></button>
+        <p class="note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Faster. <span data-i18n="footer.rights"></span></span>
+    <span class="region-switch"><span data-i18n="footer.region"></span>:
+      <button data-region="MZ">Moçambique</button> · <button data-region="ZA">South Africa</button></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
