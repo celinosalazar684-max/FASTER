@@ -40,6 +40,7 @@ window.FASTER_VIDEOS = [
 
 window.FASTER_I18N = {
   pt: {
+    "order.kicker":"Pedido rápido","order.title":"Faça o seu pedido","order.sub":"Preencha os dados e a mensagem do pedido segue por WhatsApp para confirmarmos consigo.","order.note":"Sem pagamento online nesta fase. O pedido é confirmado diretamente com a equipa.","order.phone":"Telefone","order.qty":"Quantidade","order.place":"Local de entrega","order.send":"Enviar pedido","order.none":"O WhatsApp ainda não está configurado para este mercado. Use os contactos indicados.","order.msg":"Pedido FASTER",
     "nav.home":"Home","nav.about":"Conheça a FASTER","nav.gel":"GEL FASTER","nav.videos":"Vídeos","nav.where":"Onde Encontrar","nav.partner":"Seja nosso parceiro","nav.contact":"Contactos","nav.buy":"Comprar Agora",
     "hero.l1":"Baratas?","hero.l2":"Deixa isso com a",
     "hero.p1":"Protegemos os seus espaços","hero.p2":"Eliminamos baratas","hero.p3":"Mais proteção, mais tranquilidade","hero.cta":"Conheça o produto",
@@ -51,7 +52,7 @@ window.FASTER_I18N = {
     "draft":"Textos provisórios, a validar.",
     "uses.kicker":"Onde usar","uses.title":"Ambientes sob ameaça","uses.sub":"Baratas não escolhem lugar. A FASTER protege-os.",
     "u.home":"Casas","u.office":"Escritórios","u.shop":"Mercearias","u.rest":"Restaurantes","u.school":"Escolas","u.hosp":"Hospitais","u.more":"E outros ambientes sob ameaça",
-    "gel.photo":"Imagem do vídeo oficial (baixa resolução)","gel.sub":"Gel para matar baratas · Seringa de 10 gramas",
+    "gel.sub":"Gel para matar baratas · Seringa de 10 gramas",
     "gel.lead":"Rápida, silenciosa, poderosa, limpa e simples de usar.",
     "t.fast":"Rápida","t.quiet":"Silenciosa","t.strong":"Poderoso","t.clean":"Limpo","t.easy":"Simples de usar",
     "gel.days":"DIAS","gel.daysnote":"Prazo apresentado no vídeo oficial. Texto a validar.",
@@ -72,11 +73,12 @@ window.FASTER_I18N = {
     "band.t1":"Não percas tempo.","band.t2":"Livra-te de vez das visitas indesejadas.","band.cta":"Falar connosco",
     "contact.kicker":"Contactos","contact.title":"Fale connosco","contact.sub":"Respondemos o mais depressa possível.","contact.wa":"Falar no WhatsApp","contact.soon":"Contactos deste mercado em preparação.",
     "form.name":"Nome","form.email":"Email","form.msg":"Mensagem","form.send":"Enviar mensagem",
-    "form.ok":"Obrigado! A mensagem foi preparada.","form.err":"Preencha os campos obrigatórios com um email válido.","form.none":"O envio ainda não está configurado para este mercado. Use os telefones indicados.",
+    "form.ok":"Obrigado! A mensagem foi preparada.","form.err":"Preencha os campos obrigatórios com um email válido.","form.err2":"Preencha todos os campos.","form.none":"O envio ainda não está configurado para este mercado. Use os telefones indicados.",
     "footer.rights":"Todos os direitos reservados.","footer.region":"Mercado","badge":"Mercado",
     "sug.to":"Parece que está em {c}. Ver o site para {c}?","sug.yes":"Sim","sug.no":"Manter"
   },
   en: {
+    "order.kicker":"Quick order","order.title":"Place your order","order.sub":"Fill in your details and the order message is sent over WhatsApp so we can confirm with you.","order.note":"No online payment at this stage. Orders are confirmed directly with the team.","order.phone":"Phone","order.qty":"Quantity","order.place":"Delivery location","order.send":"Send order","order.none":"WhatsApp is not yet set up for this market. Please use the contacts shown.","order.msg":"FASTER order",
     "nav.home":"Home","nav.about":"About FASTER","nav.gel":"GEL FASTER","nav.videos":"Videos","nav.where":"Where to Buy","nav.partner":"Become a partner","nav.contact":"Contact","nav.buy":"Buy Now",
     "hero.l1":"Cockroaches?","hero.l2":"Leave it to",
     "hero.p1":"We protect your spaces","hero.p2":"We eliminate cockroaches","hero.p3":"More protection, more peace of mind","hero.cta":"Discover the product",
@@ -88,7 +90,7 @@ window.FASTER_I18N = {
     "draft":"Draft copy, to be validated.",
     "uses.kicker":"Where to use","uses.title":"Spaces under threat","uses.sub":"Cockroaches don't pick their spot. FASTER protects them all.",
     "u.home":"Homes","u.office":"Offices","u.shop":"Grocery shops","u.rest":"Restaurants","u.school":"Schools","u.hosp":"Hospitals","u.more":"And other spaces under threat",
-    "gel.photo":"Image from the official video (low resolution)","gel.sub":"Cockroach killer gel · 10 gram syringe",
+    "gel.sub":"Cockroach killer gel · 10 gram syringe",
     "gel.lead":"Fast, quiet, powerful, clean and easy to use.",
     "t.fast":"Fast","t.quiet":"Quiet","t.strong":"Powerful","t.clean":"Clean","t.easy":"Easy to use",
     "gel.days":"DAYS","gel.daysnote":"Timeframe shown in the official video. Wording to be validated.",
@@ -109,7 +111,7 @@ window.FASTER_I18N = {
     "band.t1":"Don't waste time.","band.t2":"Get rid of unwanted visitors for good.","band.cta":"Contact us",
     "contact.kicker":"Contact","contact.title":"Get in touch","contact.sub":"We reply as soon as we can.","contact.wa":"Chat on WhatsApp","contact.soon":"Contact details for this market are being prepared.",
     "form.name":"Name","form.email":"Email","form.msg":"Message","form.send":"Send message",
-    "form.ok":"Thank you! Your message has been prepared.","form.err":"Please fill the required fields with a valid email.","form.none":"Sending is not yet set up for this market. Please use the phone numbers shown.",
+    "form.ok":"Thank you! Your message has been prepared.","form.err":"Please fill the required fields with a valid email.","form.err2":"Please fill in all fields.","form.none":"Sending is not yet set up for this market. Please use the phone numbers shown.",
     "footer.rights":"All rights reserved.","footer.region":"Market","badge":"Market",
     "sug.to":"It looks like you are in {c}. View the {c} site?","sug.yes":"Yes","sug.no":"Stay"
   }

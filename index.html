@@ -61,6 +61,7 @@
         <a class="btn red" href="#gel"><span data-i18n="hero.cta"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="hero-mascot" id="heroMascot">
+        <img class="hero-product" src="assets/produto-gel.webp" alt="Seringa de gel FASTER Super Max Force" width="496" height="1176" decoding="async">
         <div class="mascot-move">
           <img class="mascot-img" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 80vw, 430px" alt="Mascote FASTER com o polegar para cima" width="998" height="1536" fetchpriority="high">
         </div>
@@ -100,14 +101,7 @@
       <p class="kicker" data-i18n="uses.kicker"></p>
       <h2 data-i18n="uses.title"></h2>
       <p class="sub" data-i18n="uses.sub"></p>
-      <ul class="uses">
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 24 8l18 16M12 21v19h24V21M20 40V28h8v12"/></svg></span><span data-i18n="u.home"></span></li>
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="20" rx="2"/><path d="M17 40h14M24 30v10"/></svg></span><span data-i18n="u.office"></span></li>
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18l3-9h28l3 9M7 18h34M9 18v22h30V18M19 40V28h10v12"/></svg></span><span data-i18n="u.shop"></span></li>
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="26" cy="24" r="10"/><circle cx="26" cy="24" r="5"/><path d="M9 9v11c0 3 4 3 4 0V9M11 9v31"/></svg></span><span data-i18n="u.rest"></span></li>
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 21 24 11l19 10M10 21v19h28V21M19 40V29h10v11M24 11V5h6"/></svg></span><span data-i18n="u.school"></span></li>
-        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="12" width="30" height="28"/><path d="M24 19v12M18 25h12M20 40v-6h8v6"/></svg></span><span data-i18n="u.hosp"></span></li>
-      </ul>
+      <div class="marquee" role="group" aria-label="Ambientes"><ul class="uses"><li><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li aria-hidden="true"><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li></ul></div>
       <p class="more" data-i18n="u.more"></p>
     </div>
   </section>
@@ -119,8 +113,7 @@
       <div class="product-stage">
         <div class="halo" aria-hidden="true"></div>
         <div class="ring" aria-hidden="true"></div>
-        <img class="product-img" src="assets/produto-gel.webp" alt="Embalagem do GEL FASTER Super Max Force, seringa de 10 gramas" width="408" height="590" loading="lazy" decoding="async">
-        <p class="photo-note" data-i18n="gel.photo"></p>
+        <img class="product-img" src="assets/produto-gel.webp" alt="Embalagem do GEL FASTER Super Max Force, seringa de 10 gramas" width="496" height="1176" loading="lazy" decoding="async">
       </div>
       <div>
         <p class="kicker">SUPER MAX FORCE</p>
@@ -140,8 +133,29 @@
       </div>
     </div>
   </section>
-  <svg class="divider" data-feature="videos" style="--from:#0b0b0b;--to:#17181a" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
 
+  <svg class="divider" style="--from:#0b0b0b;--to:#fffbea" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="red"/></svg>
+
+  <!-- PEDIDO RÁPIDO · claro -->
+  <section id="order" class="section env-light">
+    <div class="wrap two">
+      <div>
+        <p class="kicker" data-i18n="order.kicker"></p>
+        <h2 data-i18n="order.title"></h2>
+        <p class="sub" data-i18n="order.sub"></p>
+        <p class="draft" data-i18n="order.note"></p>
+      </div>
+      <form class="form light" id="orderForm" novalidate>
+        <label for="oName"><span data-i18n="form.name"></span><input id="oName" name="name" required autocomplete="name"></label>
+        <label for="oPhone"><span data-i18n="order.phone"></span><input id="oPhone" name="phone" required inputmode="tel" autocomplete="tel"></label>
+        <label for="oQty"><span data-i18n="order.qty"></span><input id="oQty" name="qty" type="number" min="1" required></label>
+        <label for="oPlace"><span data-i18n="order.place"></span><input id="oPlace" name="place" required></label>
+        <button class="btn red" type="submit"><span data-i18n="order.send"></span></button>
+        <p class="note" id="orderNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <svg class="divider" data-feature="videos" style="--from:#fffbea;--to:#17181a" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
   <!-- VÍDEOS · grafite -->
   <section id="videos" class="section env-media" data-feature="videos">
     <div class="wrap">

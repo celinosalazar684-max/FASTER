@@ -100,7 +100,7 @@
     $("#year").textContent = new Date().getFullYear();
     $$("[data-feature]").forEach(function (el) { el.hidden = !has(el.getAttribute("data-feature")); });
     $("#waBtn").hidden = !M().whatsapp;
-    $("#buyBtn").setAttribute("href", has("stores") ? "#where" : "#contact");
+    $("#buyBtn").setAttribute("href", "#order");
     $("#whereNotice").hidden = !(location.hash === "#where" && !has("stores"));
     renderVideos(); renderStores(); renderContact();
   }
@@ -125,6 +125,17 @@
     else { note.textContent = t("form.none"); note.className = "note err"; return; }
     note.textContent = t("form.ok"); note.className = "note";
   }
+  $("#orderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, note = $("#orderNote"), v = function (n) { return f.elements[n].value.trim(); };
+    var miss = Array.prototype.some.call(f.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
+    if (miss) { note.textContent = t("form.err2"); note.className = "note err"; return; }
+    var m = M();
+    if (!m.whatsapp) { note.textContent = t("order.none"); note.className = "note err"; return; }
+    var msg = t("order.msg") + "\n" + t("form.name") + ": " + v("name") + "\n" + t("order.phone") + ": " + v("phone") + "\n" + t("order.qty") + ": " + v("qty") + "\n" + t("order.place") + ": " + v("place");
+    window.open("https://wa.me/" + m.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    note.textContent = t("form.ok"); note.className = "note";
+  });
   $("#contactForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#formNote"), "FASTER", ["name", "email", "msg"]); });
   $("#partnerForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#partnerNote"), "FASTER Partner", ["company", "name", "email", "phone", "type", "city"]); });
 

@@ -209,7 +209,7 @@ h1 span{display:inline-block}
 
 /* GEL: produto real (imagem do vídeo, baixa resolução) */
 .product-img{position:relative;display:block;width:min(66%,320px);height:auto;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}
-.photo-note{position:absolute;bottom:0;left:0;right:0;margin:0 auto;text-align:center;font-size:.78rem;color:#8d8d8d;font-style:italic}
+.photo-note-unused{position:absolute;bottom:0;left:0;right:0;margin:0 auto;text-align:center;font-size:.78rem;color:#8d8d8d;font-style:italic}
 .tags{list-style:none;padding:0;margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:10px 22px}
 .tags li{display:flex;align-items:center;gap:8px;font:italic 800 1.35rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .tags li:before{content:"✔";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);font:700 .8rem/1 var(--body);font-style:normal}
@@ -242,3 +242,23 @@ h1 span{display:inline-block}
 .env-studio .kicker{color:var(--yellow)}
 .thumb.real{background-size:contain;background-color:#2aa0f5}
 .thumb.vert{aspect-ratio:9/16;max-height:78vh}
+
+/* ---- v5: ícones em carrossel automático, seringa no hero, imagem do gel ---- */
+.marquee{overflow:hidden;margin-top:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee .uses{display:flex;width:max-content;gap:0;margin:0;grid-template-columns:none}
+.marquee .uses li{flex:none;width:176px;padding:6px 0 18px}
+.uses .ico img{width:54px;height:54px;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .marquee .uses{animation:uses-run 34s linear infinite}
+  .marquee:hover .uses,.marquee:focus-within .uses{animation-play-state:paused}
+}
+@keyframes uses-run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee .uses{width:auto;flex-wrap:wrap;justify-content:center}
+  .marquee .uses li[aria-hidden="true"]{display:none}
+}
+@media (max-width:860px){.marquee .uses li{width:140px}.uses .ico img{width:44px;height:44px}}
+.hero-product{position:absolute;left:-34%;bottom:7%;width:21%;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));pointer-events:none}
+@media (max-width:860px){.hero-product{left:-6%;bottom:4%;width:20%}}
+.product-img{width:min(46%,230px)}
