@@ -1,98 +1,105 @@
-# Levantamento de imagens FASTER
+# Levantamento de imagens FASTER — ficha por ficheiro
 
-Regras gerais para tudo o que for enviado:
+Regras para todos: originais (não capturas nem WhatsApp reenviado) · recortes com **transparência real** · sem sombras/textos/fundos dentro da imagem · não espelhar mascote nem logótipo · nomes exatamente como abaixo (sem espaços/acentos).
 
-- Enviar **originais**, não capturas de ecrã nem ficheiros reenviados pelo WhatsApp (perdem qualidade).
-- **Fundo transparente de verdade** (PNG ou WebP com alfa) nos recortes. Nunca o quadriculado desenhado na imagem.
-- Sem sombras, textos ou fundos "cozinhados" na imagem; as sombras e fundos são feitos no site.
-- Não espelhar a mascote nem o logótipo. Não redesenhar a mascote nem a embalagem.
-- Nomes de ficheiro simples, sem espaços: `mascote-home.png`, `gel-frente.png`.
-- Enviar tudo numa pasta/zip com as subpastas abaixo.
+Estrutura da pasta a enviar: `estrutura/ mascote/ produto/ icones/ videos/ notas.txt`
 
-## 1. Estrutura do site (logótipo, ícone do separador, partilha)
+## A. Estrutura do site — pasta `estrutura/`
 
-| Ficheiro | Formato | Tamanho | Para quê |
-|---|---|---|---|
-| `logo.svg` (ou `.ai`/`.pdf` vetorial) | vetor | — | Cabeçalho, rodapé, qualquer tamanho |
-| `logo-fundo-escuro.png` | PNG transparente | 1200 px de largura | Logótipo para fundo preto |
-| `logo-fundo-claro.png` | PNG transparente | 1200 px de largura | Para fundo branco/amarelo |
-| `icone-site.png` | PNG | 512 × 512, quadrado | Ícone do separador e do telemóvel |
-| `partilha.jpg` | JPG | 1200 × 630 | Pré-visualização ao partilhar o link (WhatsApp, Facebook) |
-| Cores oficiais | texto | — | Código do amarelo, vermelho e preto da marca (hoje usamos `#fedf04` medido do logótipo) |
+| # | Ficheiro | Formato | Tamanho | O que mostra | Onde aparece |
+|---|---|---|---|---|---|
+| A1 | `logo.svg` | SVG (ou AI/PDF) | vetor | Logótipo FASTER First Choice, original | Origem de todas as versões |
+| A2 | `logo-fundo-escuro.png` | PNG transparente | 1200 × ~520 | Logótipo com letras amarelas/brancas | Cabeçalho preto |
+| A3 | `logo-fundo-claro.png` | PNG transparente | 1200 × ~520 | Logótipo com letras escuras/cores da marca | Fundos claros e amarelo |
+| A4 | `icone-site.png` | PNG | 512 × 512 | Só o "F" ou o símbolo, centrado, 10 % de margem | Separador do browser, ecrã do telemóvel |
+| A5 | `partilha.jpg` | JPG | 1200 × 630 | Logótipo + mascote + "Baratas? Deixa isso com a FASTER!" | Pré-visualização ao partilhar o link |
 
-Hoje: logótipo derivado de imagem, sem vetor. Um vetor oficial resolve nitidez e cor.
+## B. Mascote — pasta `mascote/`
 
-## 2. Mascote (Home)
+| # | Ficheiro | Formato | Tamanho | O que mostra | Onde aparece |
+|---|---|---|---|---|---|
+| B1 | `mascote-home.png` | PNG transparente | 2400 × 3600 (mínimo 1800 × 2700) | Polegar para cima, corpo inteiro, pés inteiros na base, recorte sem halo claro | Home (grande, a ~430 px) e Seja nosso parceiro |
 
-Hoje: `mascote-3d.webp`, 998 × 1536, polegar para cima.
+Hoje temos 998 × 1536. Só esta imagem; sem outras poses por agora.
 
-- **Pose:** corpo inteiro, de pé, pés visíveis e inteiros na base da imagem (o site põe a sombra no chão).
-- **Formato:** PNG transparente, **mínimo 1800 × 2700 px** (ideal 2400 × 3600). Proporção vertical livre, mas sem muito vazio à volta.
-- **Recorte:** limpo, sem halo claro nas bordas (importante no fundo amarelo). Capa e mãos inteiras.
-- **Luz:** a iluminação atual (de cima-esquerda, suave) funciona; se houver outras poses, usar a mesma luz.
-- **Se houver mais poses no futuro:** mesmo tamanho de tela e mesma posição dos pés em todas, para trocar sem saltos.
-- Decisão em vigor: só esta imagem, movimentos pequenos apenas no Home.
+## C. Produto — pasta `produto/`
 
-## 3. Produto (GEL FASTER)
+| # | Ficheiro | Formato | Tamanho | O que mostra | Onde aparece |
+|---|---|---|---|---|---|
+| C1 | `gel-frente.png` | PNG transparente | 1000 × 2400 (altura mín. 2000) | Seringa **na vertical, de frente**, rótulo totalmente legível | Secção GEL FASTER |
+| C2 | `gel-inclinada.png` | PNG transparente | altura mín. 2000 | Seringa inclinada ~15° (como a atual) | Home, ao lado da mascote |
+| C3 | `gel-rotulo.png` | PNG ou JPG | 2000 de largura | Rótulo planificado, de frente, sem curvatura, texto nítido | Para confirmarmos o texto (substância ativa, instruções) |
+| C4 | `gel-embalagem.png` | PNG transparente | altura mín. 2000 | Caixa/embalagem exterior, de frente (e `gel-embalagem-lado.png` de lado), se existir | Secção GEL FASTER |
+| C5 | `gel-aplicacao.jpg` | JPG | 1600 × 1000 | Foto **real** da aplicação (gota numa fresta) | Vídeos/Como usar (opcional) |
 
-Hoje: recorte em alta resolução vindo do protótipo (496 × 1176), seringa inclinada.
+Fotografia: luz difusa, fundo liso branco ou cinza, sem reflexo sobre o texto, sem retocar o rótulo. Se existir o modelo 3D original, enviar renders em vez de fotos.
 
-Enviar, por ordem de prioridade:
+## D. Ícones — pasta `icones/`
 
-1. `gel-frente.png` — seringa **na vertical, vista de frente**, rótulo todo legível. PNG transparente, 2000 px de altura mínimo.
-2. `gel-inclinada.png` — como a atual, inclinada, mesma qualidade.
-3. `gel-rotulo.png` — o **rótulo planificado** (de frente, sem curvatura), para o texto (substância ativa, instruções) ficar legível. Esta é a que permite confirmar Fipronil 10 g/kg e o resto.
-4. `gel-embalagem.png` — caixa/embalagem exterior, se existir, de frente e de lado.
-5. `gel-aplicacao.jpg` — fotografia real da aplicação do gel (gota numa fresta), se for possível; só fotos reais, não ilustrações.
+Todos: **SVG**, tela 48 × 48, **uma só cor** (preto), traço uniforme de 2,6 px, cantos arredondados, sem texto, sem degradé. Alternativa: PNG transparente 512 × 512. Todos no mesmo estilo.
 
-Qualidade: foto com luz difusa, fundo liso (branco ou cinza) para facilitar o recorte, sem reflexos a tapar o texto, sem retoque no rótulo. Se tiverem a renderização 3D original, enviar essa.
+Ambientes (carrossel "Ambientes sob ameaça"):
 
-## 4. Ícones ("Ambientes sob ameaça" e outros)
+| # | Ficheiro | Desenhar |
+|---|---|---|
+| D1 | `casa.svg` | Casa com porta |
+| D2 | `escritorio.svg` | Edifício de escritórios ou secretária com computador |
+| D3 | `mercearia.svg` | Loja com toldo |
+| D4 | `restaurante.svg` | Garfo e faca |
+| D5 | `escola.svg` | Edifício escolar ou capelo/livro |
+| D6 | `hospital.svg` | Edifício com cruz |
 
-Hoje: 6 ícones provisórios em `assets/icons/`, SVG, traço azul.
+Home (3 pontos ao lado do título):
 
-- **Formato preferido:** **SVG**, tela 48 × 48, **uma só cor**, traço uniforme (hoje 2,6 px), cantos arredondados, sem texto. Alternativa: PNG transparente 512 × 512.
-- **Estilo:** o mesmo para todos (todos de traço, ou todos preenchidos). Misturar estilos estraga o conjunto.
-- **Cor:** pode ser preto; o site recolore. Evitar degradês e sombras.
-- **Nomes dos ficheiros** (substituem os atuais): `casa`, `escritorio`, `mercearia`, `restaurante`, `escola`, `hospital`.
-- **Possíveis novos ícones:** os do Home (proteção, alvo, polegar), vantagens (rápido, silencioso, limpo, fácil), contactos (telefone, WhatsApp, email, localização). Digam quais querem e eu listo os nomes.
-- Os ícones das redes sociais (Facebook, Instagram, TikTok, YouTube, WhatsApp) são oficiais de cada rede; não é preciso desenhá-los.
+| # | Ficheiro | Desenhar |
+|---|---|---|
+| D7 | `protecao.svg` | Escudo com visto |
+| D8 | `alvo.svg` | Mira/alvo |
+| D9 | `polegar.svg` | Polegar para cima |
 
-## 5. Capas dos vídeos
+Vantagens do gel (5 etiquetas):
 
-Hoje: a capa do vídeo oficial é um fotograma (frame aos 8,5 s). Os outros 3 vídeos são cartões "em breve".
+| # | Ficheiro | Desenhar |
+|---|---|---|
+| D10 | `rapida.svg` | Raio ou relâmpago |
+| D11 | `silenciosa.svg` | Altifalante cortado ou "shh" |
+| D12 | `poderoso.svg` | Braço forte ou estrela |
+| D13 | `limpo.svg` | Gota ou brilho |
+| D14 | `simples.svg` | Mão com seringa ou um "toque" |
 
-- **Formato:** JPG ou WebP, qualidade alta, **menos de 200 KB** depois de exportado (eu comprimo se for maior).
-- **Tamanho:** vídeos horizontais **1280 × 720** (16:9). Vídeos verticais **720 × 1280** (9:16), como o vídeo oficial atual (que é quase vertical, 478 × 850).
-- **Conteúdo:** uma cena clara do próprio vídeo ou imagem desenhada para a capa. Texto grande e curto (máximo 4 a 5 palavras), com margem de segurança de ~8 % em todos os lados (o site corta um pouco em ecrãs pequenos).
-- **Cores:** amarelo/preto da marca, para coerência; evitar muito texto pequeno.
-- **Um ficheiro por vídeo**, com nome igual ao vídeo: `capa-promo.jpg`, `capa-como-aplicar.jpg`, etc.
-- **Idioma:** se o vídeo existir em PT e EN, uma capa por idioma (`capa-xxx-pt.jpg`, `capa-xxx-en.jpg`).
-- Se a mascote aparecer na capa, usar a mesma imagem 3D (sem espelhar).
+Contactos:
 
-### Ficheiros de vídeo
+| # | Ficheiro | Desenhar |
+|---|---|---|
+| D15 | `telefone.svg` | Telefone |
+| D16 | `email.svg` | Envelope |
+| D17 | `localizacao.svg` | Marcador de mapa |
 
-- MP4 (H.264 + áudio AAC), **720p**, ideal **abaixo de 20 MB** cada (eu comprimo para a web), com legendas PT/EN se possível.
-- Informar para cada vídeo: título, duração, idioma, categoria (promoção, como usar, prevenção, perguntas) e em que mercado deve aparecer (MZ, ZA ou ambos).
+Redes sociais (Facebook, Instagram, TikTok, YouTube, WhatsApp): usamos os ícones oficiais de cada rede; não é preciso desenhar.
 
-## 6. Outras imagens úteis (opcional)
+## E. Vídeos — pasta `videos/`
 
-- Fotos reais de pontos de venda (só com autorização e depois de confirmados).
-- Fotos de parceiros/equipa, se quiserem uma secção de confiança.
-- Logótipos de parceiros, em SVG ou PNG transparente.
+Para cada vídeo: **uma capa + o ficheiro de vídeo**. Capas em JPG ou WebP, **menos de 200 KB**, texto grande (máx. 5 palavras), margem de segurança de 8 % em todos os lados. Vídeos em MP4 (H.264 + AAC), 720p, ideal abaixo de 20 MB. Se existir em PT e EN, uma capa e um vídeo por idioma (`-pt` / `-en`).
 
-## Como enviar
+| # | Vídeo | Capa | Tamanho da capa | Ficheiro do vídeo | Estado |
+|---|---|---|---|---|---|
+| E1 | FASTER: Elas correm, mas não escapam (promo) | `capa-promo.jpg` | **720 × 1280** (vertical, 9:16) | `promo.mp4` | Já temos o vídeo; capa atual é um fotograma |
+| E2 | Como aplicar o GEL FASTER | `capa-como-aplicar.jpg` | 1280 × 720 (16:9), ou 720 × 1280 se for vertical | `como-aplicar.mp4` | Por enviar |
+| E3 | Como prevenir baratas | `capa-prevenir.jpg` | 1280 × 720 ou 720 × 1280 | `prevenir.mp4` | Por enviar |
+| E4 | Perguntas frequentes | `capa-perguntas.jpg` | 1280 × 720 ou 720 × 1280 | `perguntas.mp4` | Por enviar |
 
-Pasta (ou zip) com esta estrutura:
+Se a mascote aparecer numa capa, usar a mesma imagem 3D (B1), sem espelhar. Para cada vídeo, escrever no `notas.txt`: título PT e EN, duração, idioma falado, mercado (MZ, ZA ou ambos).
 
-```
-faster-imagens/
-  estrutura/   logo.svg, logo-fundo-escuro.png, icone-site.png, partilha.jpg
-  mascote/     mascote-home.png
-  produto/     gel-frente.png, gel-inclinada.png, gel-rotulo.png, ...
-  icones/      casa.svg, escritorio.svg, ...
-  videos/      capa-*.jpg  e os .mp4
-  notas.txt    cores oficiais e títulos dos vídeos
-```
+## F. Opcional
 
-Quando chegarem, eu otimizo (WebP, vários tamanhos), ligo ao site e confirmo como ficou.
+| # | Ficheiro | Formato | Tamanho | Nota |
+|---|---|---|---|---|
+| F1 | `ponto-venda-NOME.jpg` | JPG | 1200 × 800 | Foto da loja, só com autorização e depois de confirmada |
+| F2 | `parceiro-NOME.svg` | SVG ou PNG transparente | 400 de largura | Logótipo de parceiro |
+
+## notas.txt (texto)
+
+- Código das cores da marca: amarelo, vermelho, preto (hoje: amarelo `#fedf04`, medido do logótipo).
+- Títulos PT/EN dos vídeos, duração, mercado.
+- Significado de "3 DIAS".
+- Número de WhatsApp, email, contactos da África do Sul.
