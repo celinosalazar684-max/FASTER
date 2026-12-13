@@ -33,14 +33,36 @@ window.FASTER_GEO_URL = "/geo";
 window.FASTER_VIDEOS = [
   { cat: "promo", lang: "pt", file: "assets/video/faster-promo.mp4", poster: "assets/video/faster-promo-poster.webp",
     title: { pt: "FASTER: Elas correm, mas não escapam", en: "FASTER: They run, but they can't escape" } },
-  { cat: "use",    title: { pt: "Como aplicar o GEL FASTER", en: "How to apply GEL FASTER" } },
-  { cat: "prevent",title: { pt: "Como prevenir baratas", en: "How to prevent cockroaches" } },
-  { cat: "faq",    title: { pt: "Perguntas frequentes", en: "Frequently asked questions" } }
+  { cat: "use", slot: "video-aplicar", title: { pt: "Como aplicar o GEL FASTER", en: "How to apply GEL FASTER" } },
+  { cat: "prevent", slot: "video-prevenir", title: { pt: "Como prevenir baratas", en: "How to prevent cockroaches" } },
+  { cat: "faq", slot: "video-perguntas", title: { pt: "Perguntas frequentes", en: "Frequently asked questions" } }
 ];
+
+/* Imagens do site. Para ativar uma imagem: guardar o ficheiro em "file" e escrever o mesmo caminho em "src".
+   Enquanto "src" estiver vazio o espaço fica oculto e o layout não parte. Pré-visualizar espaços: abrir o site com ?slots=1 */
+window.FASTER_IMAGES = {
+  "sobre-equipa": { src: "", file: "assets/img/sobre/equipa-tecnicos.webp", alt: { pt: "Equipa de técnicos de controlo de pragas", en: "Pest control technicians team" }, spec: "1680x720 (21:9) · técnicos/equipa profissional, uniforme discreto" },
+  "amb-casa": { src: "", file: "assets/img/ambientes/casa.webp", alt: { pt: "Cozinha de uma casa limpa", en: "Clean home kitchen" }, spec: "800x1000 (4:5) · cozinha doméstica" },
+  "amb-escritorio": { src: "", file: "assets/img/ambientes/escritorio.webp", alt: { pt: "Escritório moderno", en: "Modern office" }, spec: "800x1000 (4:5) · escritório/open space" },
+  "amb-mercearia": { src: "", file: "assets/img/ambientes/mercearia.webp", alt: { pt: "Interior de uma mercearia", en: "Grocery store interior" }, spec: "800x1000 (4:5) · mercearia/loja de bairro" },
+  "amb-restaurante": { src: "", file: "assets/img/ambientes/restaurante.webp", alt: { pt: "Cozinha de restaurante", en: "Restaurant kitchen" }, spec: "800x1000 (4:5) · cozinha profissional" },
+  "amb-escola": { src: "", file: "assets/img/ambientes/escola.webp", alt: { pt: "Sala de aula", en: "Classroom" }, spec: "800x1000 (4:5) · sala de aula" },
+  "amb-hospital": { src: "", file: "assets/img/ambientes/hospital.webp", alt: { pt: "Corredor de hospital", en: "Hospital corridor" }, spec: "800x1000 (4:5) · corredor/enfermaria" },
+  "gel-aplicacao-1": { src: "", file: "assets/img/produto/aplicacao-fresta.webp", alt: { pt: "Aplicação do gel numa fresta", en: "Gel applied in a crack" }, spec: "1200x900 (4:3) · macro da aplicação" },
+  "gel-aplicacao-2": { src: "", file: "assets/img/produto/aplicacao-canto.webp", alt: { pt: "Aplicação do gel num canto", en: "Gel applied in a corner" }, spec: "1200x900 (4:3) · canto de armário/bancada" },
+  "uso-1": { src: "", file: "assets/img/uso/passo-1-rotulo.webp", alt: { pt: "Leitura do rótulo do produto", en: "Reading the product label" }, spec: "1200x900 (4:3) · mãos a ler o rótulo" },
+  "uso-2": { src: "", file: "assets/img/uso/passo-2-aplicar.webp", alt: { pt: "Aplicação do gel em pequenos pontos", en: "Applying the gel in small spots" }, spec: "1200x900 (4:3) · aplicação em canto/fresta" },
+  "uso-3": { src: "", file: "assets/img/uso/passo-3-guardar.webp", alt: { pt: "Produto guardado em local seguro", en: "Product stored safely" }, spec: "1200x900 (4:3) · local seguro, fora do alcance de crianças" },
+  "parceiros-reuniao": { src: "", file: "assets/img/parceiros/reuniao.webp", alt: { pt: "Reunião de negócios", en: "Business meeting" }, spec: "1200x800 (3:2) · reunião/comerciantes" },
+  "video-aplicar": { src: "", file: "assets/img/videos/capa-como-aplicar.webp", alt: { pt: "", en: "" }, spec: "1280x720 (16:9) · capa do vídeo Como aplicar" },
+  "video-prevenir": { src: "", file: "assets/img/videos/capa-prevenir.webp", alt: { pt: "", en: "" }, spec: "1280x720 (16:9) · capa do vídeo Como prevenir" },
+  "video-perguntas": { src: "", file: "assets/img/videos/capa-perguntas.webp", alt: { pt: "", en: "" }, spec: "1280x720 (16:9) · capa do vídeo Perguntas frequentes" }
+};
 
 window.FASTER_I18N = {
   pt: {
     "order.kicker":"Pedido rápido","order.title":"Faça o seu pedido","order.sub":"Preencha os dados e a mensagem do pedido segue por WhatsApp para confirmarmos consigo.","order.note":"Sem pagamento online nesta fase. O pedido é confirmado diretamente com a equipa.","order.phone":"Telefone","order.qty":"Quantidade","order.place":"Local de entrega","order.send":"Enviar pedido","order.none":"O WhatsApp ainda não está configurado para este mercado. Use os contactos indicados.","order.msg":"Pedido FASTER",
+    "how.kicker":"Como utilizar","how.title":"Aplicação simples, passo a passo","how.sub":"Resumo para uma utilização responsável.","how.s1":"Leia o rótulo","how.s1p":"Confira as instruções e precauções indicadas na embalagem antes de aplicar.","how.s2":"Aplique nos locais indicados","how.s2p":"Use pequenas quantidades, como indicado no rótulo.","how.s3":"Guarde em segurança","how.s3p":"Mantenha fora do alcance das crianças.","how.draft":"Texto provisório, a aprovar com as instruções oficiais do produto.",
     "nav.home":"Home","nav.about":"Conheça a FASTER","nav.gel":"GEL FASTER","nav.videos":"Vídeos","nav.where":"Onde Encontrar","nav.partner":"Seja nosso parceiro","nav.contact":"Contactos","nav.buy":"Comprar Agora",
     "hero.l1":"Baratas?","hero.l2":"Deixa isso com a",
     "hero.p1":"Protegemos os seus espaços","hero.p2":"Eliminamos baratas","hero.p3":"Mais proteção, mais tranquilidade","hero.cta":"Conheça o produto",
@@ -79,6 +101,7 @@ window.FASTER_I18N = {
   },
   en: {
     "order.kicker":"Quick order","order.title":"Place your order","order.sub":"Fill in your details and the order message is sent over WhatsApp so we can confirm with you.","order.note":"No online payment at this stage. Orders are confirmed directly with the team.","order.phone":"Phone","order.qty":"Quantity","order.place":"Delivery location","order.send":"Send order","order.none":"WhatsApp is not yet set up for this market. Please use the contacts shown.","order.msg":"FASTER order",
+    "how.kicker":"How to use","how.title":"Simple application, step by step","how.sub":"A summary for responsible use.","how.s1":"Read the label","how.s1p":"Check the instructions and precautions on the pack before applying.","how.s2":"Apply where indicated","how.s2p":"Use small amounts, as shown on the label.","how.s3":"Store safely","how.s3p":"Keep out of the reach of children.","how.draft":"Provisional text, to be approved against the official product instructions.",
     "nav.home":"Home","nav.about":"About FASTER","nav.gel":"GEL FASTER","nav.videos":"Videos","nav.where":"Where to Buy","nav.partner":"Become a partner","nav.contact":"Contact","nav.buy":"Buy Now",
     "hero.l1":"Cockroaches?","hero.l2":"Leave it to",
     "hero.p1":"We protect your spaces","hero.p2":"We eliminate cockroaches","hero.p3":"More protection, more peace of mind","hero.cta":"Discover the product",

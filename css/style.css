@@ -262,3 +262,30 @@ h1 span{display:inline-block}
 .hero-product{position:absolute;left:-34%;bottom:7%;width:21%;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));pointer-events:none}
 @media (max-width:860px){.hero-product{left:-6%;bottom:4%;width:20%}}
 .product-img{width:min(46%,230px)}
+
+/* ---- v6: espaços de imagem, cartões de ambiente com fotografia, como utilizar ---- */
+.slot{margin:0;border-radius:12px;overflow:hidden;background:#e9e6d8;position:relative}
+.slot img{display:block;width:100%;height:100%;object-fit:cover}
+.slot[hidden]{display:none}
+.r-21x9{aspect-ratio:21/9}.r-4x3{aspect-ratio:4/3}.r-3x2{aspect-ratio:3/2}.r-4x5{aspect-ratio:4/5}.r-16x9{aspect-ratio:16/9}
+.slot.wide{margin:34px 0 0}
+.slot.slot-empty{display:grid;place-items:center;border:2px dashed rgba(0,0,0,.35);background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 14px,transparent 14px 28px),#f1eed9}
+.slot-label{font:600 .8rem/1.3 var(--body);color:#555;padding:10px;text-align:center}
+.slots-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.env-partner .slot{margin:22px 0;box-shadow:8px 8px 0 var(--ink)}
+.uses li .ph{display:none}
+.uses li.has-photo{width:206px}
+.uses li.has-photo .ph{display:block;position:relative;width:176px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#0a4d9c;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.uses li.has-photo .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.uses li.has-photo .ico{width:60px;height:60px;margin-top:-34px;position:relative;z-index:1;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.uses li.has-photo .ico img{width:30px;height:30px}
+.env-howto{background:var(--paper-2);color:var(--ink)}
+.env-howto .kicker{color:var(--red)}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps li{position:relative;background:#fff;border-radius:14px;padding:20px 20px 24px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.steps .slot{margin:-20px -20px 16px;border-radius:14px 14px 0 0}
+.steps .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yellow);font:900 1.2rem var(--display);font-style:italic;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font:800 1.35rem/1.1 var(--display);text-transform:uppercase}
+.steps p{margin:0}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.uses li.has-photo{width:176px}.uses li.has-photo .ph{width:150px}}
+.uses li.has-photo .ph.slot-empty{display:grid;place-items:center;background:rgba(255,255,255,.15);border:2px dashed #fff}.uses li.has-photo .ph.slot-empty .slot-label{color:#fff;font-size:.7rem}

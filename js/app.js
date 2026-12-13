@@ -39,6 +39,23 @@
   }
 
   /* ---------- Render ---------- */
+  /* ---------- Imagens: espaços reservados (ver FASTER_IMAGES) ---------- */
+  var PREVIEW = /[?&]slots=1/.test(location.search);
+  function slotCfg(k) { return (window.FASTER_IMAGES || {})[k] || {}; }
+  function renderSlots() {
+    $$("[data-slot]").forEach(function (el) {
+      var k = el.getAttribute("data-slot"), c = slotCfg(k), li = el.closest("li");
+      el.innerHTML = "";
+      if (c.src) {
+        var im = document.createElement("img"); im.src = c.src; im.alt = (c.alt && c.alt[state.lang]) || ""; im.loading = "lazy"; im.decoding = "async";
+        im.onerror = function () { el.hidden = true; if (li) li.classList.remove("has-photo"); };
+        el.appendChild(im); el.hidden = false; el.classList.remove("slot-empty"); if (li) li.classList.add("has-photo");
+      } else if (PREVIEW) {
+        el.hidden = false; el.classList.add("slot-empty"); if (li) li.classList.add("has-photo"); el.appendChild(mk("span", "slot-label", k + (c.spec ? " · " + c.spec : "")));
+      } else { el.hidden = true; if (li) li.classList.remove("has-photo"); }
+    });
+  }
+
   function renderVideos() {
     var cats = ["all", "use", "product", "prevent", "faq", "promo"], box = $("#videoChips"); box.innerHTML = "";
     cats.forEach(function (c) {
@@ -59,7 +76,7 @@
           if (v.poster) vid.poster = v.poster; d.appendChild(vid); th.replaceWith(d); vid.play && vid.play().catch(function () {});
         };
       } else {
-        th = mk("div", "thumb"); th.appendChild(mk("span", "play", "▶")); th.appendChild(mk("em", "soon", t("videos.soon")));
+        th = mk("div", "thumb"); var sc = v.slot && slotCfg(v.slot); if (sc && sc.src) { th.style.background = "#000 url(" + sc.src + ") center/cover no-repeat"; } th.appendChild(mk("span", "play", "▶")); th.appendChild(mk("em", "soon", t("videos.soon")));
       }
       c.appendChild(th); c.appendChild(mk("span", "cat", t("cat." + v.cat))); c.appendChild(mk("h3", "", v.title[state.lang] || v.title.en));
       g.appendChild(c);
@@ -102,7 +119,7 @@
     $("#waBtn").hidden = !M().whatsapp;
     $("#buyBtn").setAttribute("href", "#order");
     $("#whereNotice").hidden = !(location.hash === "#where" && !has("stores"));
-    renderVideos(); renderStores(); renderContact();
+    renderVideos(); renderStores(); renderContact(); renderSlots();
   }
 
   $$("[data-lang]").forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
