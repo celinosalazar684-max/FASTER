@@ -22,13 +22,13 @@ No ponto máximo da capa há um degrau de ~1,5 px junto à perna esquerda (limit
 
 ## Resto do site
 - Títulos, kickers e frases de apoio entram ao rolar (subida + opacidade, uma vez).
-- Grupos com `data-stagger` (benefícios, ambientes, tags e vantagens do GEL, passos, vídeos, vantagens de parceiro) entram em sequência (70 ms entre itens).
+- Grupos com `data-stagger` (benefícios, cartões de ambientes, tags e vantagens do GEL, passos, vídeos, vantagens de parceiro) entram em sequência (70 ms entre itens).
 - GEL: a seringa entra a rodar e flutua; estrela de BD e halo animados atrás dela.
 - Botões: elevação no hover; CTA principal com contorno e sombra de BD, brilho e seta que avança.
 - Kickers com um pequeno raio (toque de banda desenhada). Rolagem suave do menu (`scroll-behavior:smooth`).
 
 ## Fundos
-Home amarela com raios, brilho central, linhas de velocidade e pontos de meio-tom · Ambientes em faixa compacta de papel liso com meio-tom nas laterais (sem raios), círculos amarelos com contorno e sombra pretos (sem azul) · GEL estúdio escuro · Vídeos grafite · Onde Encontrar claro funcional · Parceiro amarelo · Contactos branco. Separadores diagonais com filete de cor.
+Home amarela com raios, brilho central, linhas de velocidade e pontos de meio-tom · Barra de benefícios branca e faixa de ambientes neutra quente com cartões brancos (v13, ver TOKENS.md) · transição limpa, sem filete, para o GEL em carvão `#121316` · GEL estúdio escuro · Vídeos grafite · Onde Encontrar claro funcional · Parceiro amarelo · Contactos branco. Separadores diagonais com filete de cor.
 
 ## Tipografia
 Barlow Condensed (títulos em itálico 900 maiúsculas; menu, botões e rótulos em 700 maiúsculas com espaçamento) + Barlow (texto corrido, 17 px, linha 1,65, máx. 62 caracteres).
