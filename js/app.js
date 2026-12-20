@@ -119,7 +119,8 @@
     $("#waBtn").hidden = !M().whatsapp;
     $("#buyBtn").setAttribute("href", "#order");
     $("#whereNotice").hidden = !(location.hash === "#where" && !has("stores"));
-    renderVideos(); renderStores(); renderContact(); renderSlots();
+    renderVideos(); renderStores(); renderContact(); renderSlots(); renderForms();
+    $$("[data-k]").forEach(function (el) { var k = el.getAttribute("data-k"); if (k) el.textContent = t(k); });   // erros e avisos acompanham o idioma
   }
 
   $$("[data-lang]").forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang); }; });
@@ -131,30 +132,91 @@
   burger.onclick = function () { var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
   nav.addEventListener("click", function () { nav.classList.toggle("open", false); burger.setAttribute("aria-expanded", "false"); });
 
-  function mail(form, note, subject, fields) {
-    var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
-    var miss = Array.prototype.some.call(form.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
-    if (miss || !/^\S+@\S+\.\S+$/.test(v("email"))) { note.textContent = t("form.err"); note.className = "note err"; return; }
-    var body = fields.map(function (f) { return v(f) && (f + ": " + v(f)); }).filter(Boolean).join("\n");
-    var subj = subject + " – " + (v("company") || v("name")), m = M();
-    if (m.email) location.href = "mailto:" + m.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-    else if (m.whatsapp) window.open("https://wa.me/" + m.whatsapp + "?text=" + encodeURIComponent(subj + "\n" + body), "_blank");
-    else { note.textContent = t("form.none"); note.className = "note err"; return; }
-    note.textContent = t("form.ok"); note.className = "note";
+  /* ---------- Formulários ----------
+     Canal: pedido usa WhatsApp e, sem ele, email; contacto e parceria usam email e, sem ele, WhatsApp.
+     Sem canal nenhum, o formulário dá lugar a um cartão com os telefones do mercado (ou a um aviso, se não houver). */
+  var FORMS = {
+    order:   { form: "#orderForm",   alt: "#orderAlt",   note: "#orderNote",   pref: ["wa", "mail"], subject: function () { return t("order.msg"); },
+               fields: [["name", "form.name"], ["phone", "order.phone"], ["qty", "order.qty"], ["place", "order.place"]] },
+    contact: { form: "#contactForm", alt: "#contactAlt", note: "#formNote",    pref: ["mail", "wa"], subject: function () { return "FASTER"; },
+               fields: [["name", "form.name"], ["email", "form.email"], ["msg", "form.msg"]] },
+    partner: { form: "#partnerForm", alt: "#partnerAlt", note: "#partnerNote", pref: ["mail", "wa"], subject: function () { return "FASTER Partner"; },
+               fields: [["company", "pf.company"], ["name", "pf.name"], ["email", "pf.email"], ["phone", "pf.phone"], ["type", "pf.type"], ["city", "pf.city"]] }
+  };
+  function channel(kind) {
+    var m = M(), p = FORMS[kind].pref;
+    for (var i = 0; i < p.length; i++) { if (p[i] === "wa" && m.whatsapp) return "wa"; if (p[i] === "mail" && m.email) return "mail"; }
+    return "";
   }
-  $("#orderForm").addEventListener("submit", function (e) {
+  function renderForms() {
+    Object.keys(FORMS).forEach(function (k) {
+      var c = FORMS[k], ok = !!channel(k), form = $(c.form), alt = $(c.alt), m = M();
+      form.hidden = !ok; alt.hidden = ok; alt.innerHTML = "";
+      if (ok) return;
+      var phones = m.phones || [], none = !phones.length;
+      alt.appendChild(mk("h3", "", t(none ? "alt.noneT" : "alt." + k + "T")));
+      alt.appendChild(mk("p", "", none ? t("alt.noneP").replace("{m}", m.name[state.lang]) : t("alt." + k + "P")));
+      if (k === "contact" || none) return;                       // em Contactos os telefones já estão na lista ao lado
+      var list = mk("div", "call-list");
+      phones.forEach(function (ph) {
+        var a = mk("a", "btn " + (k === "order" ? "red" : "dark"));
+        a.href = "tel:" + String(ph).replace(/[^\d+]/g, "");
+        a.appendChild(mk("span", "", t("alt.call"))); a.appendChild(mk("b", "", ph)); list.appendChild(a);
+      });
+      alt.appendChild(list);
+    });
+    var oc = channel("order"); $("#orderSub").setAttribute("data-i18n", oc === "wa" ? "order.sub" : oc === "mail" ? "order.subMail" : "order.subCall"); $("#orderSub").textContent = t($("#orderSub").getAttribute("data-i18n"));
+  }
+
+  var RX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function fieldError(el) {
+    var v = el.value.trim(), digits = v.replace(/\D/g, "");
+    if (el.required && !v) return "err.req";
+    if (!v) return "";
+    if (el.type === "email" && !RX_EMAIL.test(v)) return "err.email";
+    if (el.type === "tel" && (!/^\+?[\d\s().-]+$/.test(v) || digits.length < 9 || digits.length > 15)) return "err.phone";
+    if (el.type === "number" && (!/^\d+$/.test(v) || +v < 1)) return "err.qty";
+    return "";
+  }
+  function showError(el, key) {
+    var id = el.id + "Err", msg = document.getElementById(id);
+    if (!msg) { msg = mk("small", "field-err"); msg.id = id; el.closest("label").insertAdjacentElement("afterend", msg); }
+    msg.setAttribute("data-k", key || ""); msg.textContent = key ? t(key) : ""; msg.hidden = !key;
+    if (key) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", id); }
+    else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+  }
+  function validate(form) {
+    var first = null;
+    Array.prototype.forEach.call(form.querySelectorAll("input,select,textarea"), function (el) {
+      var k = fieldError(el); showError(el, k); if (k && !first) first = el;
+    });
+    if (first) first.focus();
+    return !first;
+  }
+  function setNote(note, key, err) { note.setAttribute("data-k", key); note.textContent = t(key); note.className = "note" + (err ? " err" : ""); }
+
+  function submit(kind, e) {
     e.preventDefault();
-    var f = e.target, note = $("#orderNote"), v = function (n) { return f.elements[n].value.trim(); };
-    var miss = Array.prototype.some.call(f.querySelectorAll("[required]"), function (i) { return !i.value.trim(); });
-    if (miss) { note.textContent = t("form.err2"); note.className = "note err"; return; }
-    var m = M();
-    if (!m.whatsapp) { note.textContent = t("order.none"); note.className = "note err"; return; }
-    var msg = t("order.msg") + "\n" + t("form.name") + ": " + v("name") + "\n" + t("order.phone") + ": " + v("phone") + "\n" + t("order.qty") + ": " + v("qty") + "\n" + t("order.place") + ": " + v("place");
-    window.open("https://wa.me/" + m.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    note.textContent = t("form.ok"); note.className = "note";
+    var c = FORMS[kind], form = e.target, note = $(c.note), btn = form.querySelector("[type=submit]"), ch = channel(kind), m = M();
+    if (!validate(form)) { setNote(note, "form.fix", true); return; }
+    if (!ch) { renderForms(); return; }
+    var v = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ""; };
+    var body = c.fields.map(function (f) { return v(f[0]) && (t(f[1]) + ": " + v(f[0])); }).filter(Boolean).join("\n");
+    var subj = c.subject() + " – " + (v("company") || v("name"));
+    btn.disabled = true; btn.setAttribute("aria-busy", "true"); setNote(note, "form.opening");
+    if (ch === "wa") {
+      var url = "https://wa.me/" + m.whatsapp + "?text=" + encodeURIComponent(subj + "\n" + body), w = window.open(url, "_blank");
+      if (w) w.opener = null; else location.href = url;
+    } else {
+      location.href = "mailto:" + m.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+    }
+    setTimeout(function () { btn.disabled = false; btn.removeAttribute("aria-busy"); setNote(note, ch === "wa" ? "form.okWa" : "form.okMail"); }, 1200);
+  }
+  Object.keys(FORMS).forEach(function (k) {
+    var form = $(FORMS[k].form);
+    form.addEventListener("submit", function (e) { submit(k, e); });
+    form.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid")) showError(e.target, fieldError(e.target)); });
   });
-  $("#contactForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#formNote"), "FASTER", ["name", "email", "msg"]); });
-  $("#partnerForm").addEventListener("submit", function (e) { e.preventDefault(); mail(e.target, $("#partnerNote"), "FASTER Partner", ["company", "name", "email", "phone", "type", "city"]); });
 
   document.documentElement.classList.add("js");
   if ("IntersectionObserver" in window) {

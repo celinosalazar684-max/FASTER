@@ -61,7 +61,14 @@ window.FASTER_IMAGES = {
 
 window.FASTER_I18N = {
   pt: {
-    "order.kicker":"Pedido rápido","order.title":"Faça o seu pedido","order.sub":"Preencha os dados e a mensagem do pedido segue por WhatsApp para confirmarmos consigo.","order.note":"Sem pagamento online nesta fase. O pedido é confirmado diretamente com a equipa.","order.phone":"Telefone","order.qty":"Quantidade","order.place":"Local de entrega","order.send":"Enviar pedido","order.none":"O WhatsApp ainda não está configurado para este mercado. Use os contactos indicados.","order.msg":"Pedido FASTER",
+    "order.subMail":"Preencha os dados e a mensagem do pedido abre no seu email, pronta a enviar.","order.subCall":"Ligue-nos e registamos o pedido consigo por telefone.",
+    "alt.orderT":"Encomende por telefone","alt.orderP":"Ligue para um dos números abaixo. Confirmamos consigo a quantidade e o local de entrega.",
+    "alt.partnerT":"Fale connosco sobre parcerias","alt.partnerP":"O formulário de candidatura ainda não está ativo. Ligue-nos para falar sobre vender a FASTER na sua região.",
+    "alt.contactT":"Formulário em preparação","alt.contactP":"Ainda não é possível enviar mensagens por aqui. Use os contactos indicados.",
+    "alt.noneT":"Ainda não disponível","alt.noneP":"Os canais de contacto para {m} estão em preparação.","alt.call":"Ligar",
+    "err.req":"Campo obrigatório.","err.email":"Email inválido. Exemplo: nome@empresa.co.mz","err.phone":"Número inválido. Exemplo: +258 84 000 0000","err.qty":"Indique um número inteiro, a partir de 1.",
+    "form.fix":"Corrija os campos assinalados.","form.opening":"A abrir…","form.okWa":"O WhatsApp abriu com a mensagem pronta. Carregue em Enviar para concluir.","form.okMail":"A sua aplicação de email abriu com a mensagem pronta. Carregue em Enviar para concluir.",
+    "order.kicker":"Pedido rápido","order.title":"Faça o seu pedido","order.sub":"Preencha os dados e a mensagem do pedido segue por WhatsApp para confirmarmos consigo.","order.note":"Sem pagamento online nesta fase. O pedido é confirmado diretamente com a equipa.","order.phone":"Telefone","order.qty":"Quantidade","order.place":"Local de entrega","order.send":"Enviar pedido","order.msg":"Pedido FASTER",
     "how.kicker":"Como utilizar","how.title":"Aplicação simples, passo a passo","how.sub":"Resumo para uma utilização responsável.","how.s1":"Leia o rótulo","how.s1p":"Confira as instruções e precauções indicadas na embalagem antes de aplicar.","how.s2":"Aplique nos locais indicados","how.s2p":"Use pequenas quantidades, como indicado no rótulo.","how.s3":"Guarde em segurança","how.s3p":"Mantenha fora do alcance das crianças.","how.draft":"Texto provisório, a aprovar com as instruções oficiais do produto.",
     "trust.easy":"Fácil de aplicar","trust.places":"Para todos os ambientes","trust.attract":"Altamente atrativo para baratas","trust.brand":"Marca moçambicana","videos.prev":"Prevenção é a melhor solução!","nav.uses":"Ambientes","nav.howto":"Como utilizar",
     "nav.home":"Início","nav.about":"Sobre nós","nav.gel":"GEL FASTER","nav.videos":"Conteúdos","nav.where":"Onde encontrar","nav.partner":"Parcerias","nav.contact":"Contactos","nav.buy":"Comprar Agora",
@@ -96,12 +103,19 @@ window.FASTER_I18N = {
     "band.t1":"Não percas tempo.","band.t2":"Livra-te de vez das visitas indesejadas.","band.cta":"Falar connosco",
     "contact.kicker":"Contactos","contact.title":"Fale connosco","contact.sub":"Respondemos o mais depressa possível.","contact.wa":"Falar no WhatsApp","contact.soon":"Contactos deste mercado em preparação.",
     "form.name":"Nome","form.email":"Email","form.msg":"Mensagem","form.send":"Enviar mensagem",
-    "form.ok":"Obrigado! A mensagem foi preparada.","form.err":"Preencha os campos obrigatórios com um email válido.","form.err2":"Preencha todos os campos.","form.none":"O envio ainda não está configurado para este mercado. Use os telefones indicados.",
+    
     "footer.rights":"Todos os direitos reservados.","footer.region":"Mercado","badge":"Mercado",
     "sug.to":"Parece que está em {c}. Ver o site para {c}?","sug.yes":"Sim","sug.no":"Manter"
   },
   en: {
-    "order.kicker":"Quick order","order.title":"Place your order","order.sub":"Fill in your details and the order message is sent over WhatsApp so we can confirm with you.","order.note":"No online payment at this stage. Orders are confirmed directly with the team.","order.phone":"Phone","order.qty":"Quantity","order.place":"Delivery location","order.send":"Send order","order.none":"WhatsApp is not yet set up for this market. Please use the contacts shown.","order.msg":"FASTER order",
+    "order.subMail":"Fill in your details and the order message opens in your email app, ready to send.","order.subCall":"Call us and we'll take your order over the phone.",
+    "alt.orderT":"Order by phone","alt.orderP":"Call one of the numbers below. We'll confirm the quantity and delivery location with you.",
+    "alt.partnerT":"Talk to us about partnerships","alt.partnerP":"The application form is not active yet. Call us to talk about selling FASTER in your region.",
+    "alt.contactT":"Form coming soon","alt.contactP":"Messages can't be sent from here yet. Please use the contact details shown.",
+    "alt.noneT":"Not available yet","alt.noneP":"Contact channels for {m} are being prepared.","alt.call":"Call",
+    "err.req":"This field is required.","err.email":"Invalid email. Example: name@company.com","err.phone":"Invalid number. Example: +27 82 000 0000","err.qty":"Enter a whole number, 1 or more.",
+    "form.fix":"Please correct the highlighted fields.","form.opening":"Opening…","form.okWa":"WhatsApp has opened with your message ready. Tap Send to finish.","form.okMail":"Your email app has opened with your message ready. Press Send to finish.",
+    "order.kicker":"Quick order","order.title":"Place your order","order.sub":"Fill in your details and the order message is sent over WhatsApp so we can confirm with you.","order.note":"No online payment at this stage. Orders are confirmed directly with the team.","order.phone":"Phone","order.qty":"Quantity","order.place":"Delivery location","order.send":"Send order","order.msg":"FASTER order",
     "how.kicker":"How to use","how.title":"Simple application, step by step","how.sub":"A summary for responsible use.","how.s1":"Read the label","how.s1p":"Check the instructions and precautions on the pack before applying.","how.s2":"Apply where indicated","how.s2p":"Use small amounts, as shown on the label.","how.s3":"Store safely","how.s3p":"Keep out of the reach of children.","how.draft":"Provisional text, to be approved against the official product instructions.",
     "trust.easy":"Easy to apply","trust.places":"For every space","trust.attract":"Highly attractive to cockroaches","trust.brand":"Mozambican brand","videos.prev":"Prevention is the best solution!","nav.uses":"Spaces","nav.howto":"How to use",
     "nav.home":"Home","nav.about":"About us","nav.gel":"GEL FASTER","nav.videos":"Content","nav.where":"Where to Buy","nav.partner":"Partners","nav.contact":"Contact","nav.buy":"Buy Now",
@@ -136,7 +150,7 @@ window.FASTER_I18N = {
     "band.t1":"Don't waste time.","band.t2":"Get rid of unwanted visitors for good.","band.cta":"Contact us",
     "contact.kicker":"Contact","contact.title":"Get in touch","contact.sub":"We reply as soon as we can.","contact.wa":"Chat on WhatsApp","contact.soon":"Contact details for this market are being prepared.",
     "form.name":"Name","form.email":"Email","form.msg":"Message","form.send":"Send message",
-    "form.ok":"Thank you! Your message has been prepared.","form.err":"Please fill the required fields with a valid email.","form.err2":"Please fill in all fields.","form.none":"Sending is not yet set up for this market. Please use the phone numbers shown.",
+    
     "footer.rights":"All rights reserved.","footer.region":"Market","badge":"Market",
     "sug.to":"It looks like you are in {c}. View the {c} site?","sug.yes":"Yes","sug.no":"Stay"
   }

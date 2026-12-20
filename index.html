@@ -30,8 +30,9 @@
       <a href="#where" data-feature="stores" data-i18n="nav.where"></a>
       <a href="#partner" data-feature="partner" data-i18n="nav.partner"></a>
       <a href="#contact" data-i18n="nav.contact"></a>
+      <div class="nav-market" role="group" aria-label="Mercado / Market"><span data-i18n="footer.region"></span><button data-region="MZ">Moçambique</button><button data-region="ZA">South Africa</button></div>
     </nav>
-    <div class="switch" role="group" aria-label="Mercado / Market">
+    <div class="switch market" role="group" aria-label="Mercado / Market">
       <button data-region="MZ" aria-label="Moçambique">MZ</button><button data-region="ZA" aria-label="South Africa">ZA</button>
     </div>
     <div class="switch" role="group" aria-label="Idioma / Language">
@@ -147,17 +148,18 @@
       <div>
         <p class="kicker" data-i18n="order.kicker"></p>
         <h2 data-i18n="order.title"></h2>
-        <p class="sub" data-i18n="order.sub"></p>
+        <p class="sub" id="orderSub" data-i18n="order.sub"></p>
         <p class="draft" data-i18n="order.note"></p>
       </div>
       <form class="form light" id="orderForm" novalidate>
         <label for="oName"><span data-i18n="form.name"></span><input id="oName" name="name" required autocomplete="name"></label>
-        <label for="oPhone"><span data-i18n="order.phone"></span><input id="oPhone" name="phone" required inputmode="tel" autocomplete="tel"></label>
-        <label for="oQty"><span data-i18n="order.qty"></span><input id="oQty" name="qty" type="number" min="1" required></label>
+        <label for="oPhone"><span data-i18n="order.phone"></span><input id="oPhone" name="phone" type="tel" required autocomplete="tel"></label>
+        <label for="oQty"><span data-i18n="order.qty"></span><input id="oQty" name="qty" type="number" min="1" step="1" inputmode="numeric" required></label>
         <label for="oPlace"><span data-i18n="order.place"></span><input id="oPlace" name="place" required></label>
         <button class="btn red" type="submit"><span data-i18n="order.send"></span></button>
-        <p class="note" id="orderNote" aria-live="polite"></p>
+        <p class="note" id="orderNote" role="status"></p>
       </form>
+      <div class="form light form-alt" id="orderAlt" hidden></div>
     </div>
   </section>
   <svg class="divider" style="--from:#fffbea;--to:#f3f1e8" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v10H0Z" class="to"/></svg>
@@ -226,13 +228,14 @@
       <form class="form" id="partnerForm" novalidate>
         <label for="pCompany"><span data-i18n="pf.company"></span><input id="pCompany" name="company" required></label>
         <label for="pName"><span data-i18n="pf.name"></span><input id="pName" name="name" required></label>
-        <label for="pEmail"><span data-i18n="pf.email"></span><input id="pEmail" name="email" type="email" required></label>
-        <label for="pPhone"><span data-i18n="pf.phone"></span><input id="pPhone" name="phone" type="tel"></label>
+        <label for="pEmail"><span data-i18n="pf.email"></span><input id="pEmail" name="email" type="email" required autocomplete="email"></label>
+        <label for="pPhone"><span data-i18n="pf.phone"></span><input id="pPhone" name="phone" type="tel" autocomplete="tel"></label>
         <label for="pType"><span data-i18n="pf.type"></span><select id="pType" name="type"><option data-i18n="pf.t1"></option><option data-i18n="pf.t2"></option><option data-i18n="pf.t3"></option></select></label>
         <label for="pCity"><span data-i18n="pf.city"></span><input id="pCity" name="city"></label>
         <button class="btn dark" type="submit" data-i18n="pf.send"></button>
         <p class="note" id="partnerNote" role="status"></p>
       </form>
+      <div class="form form-alt" id="partnerAlt" hidden></div>
     </div>
   </section>
   <svg class="divider" style="--from:#fedf04;--to:#0e0e0e" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="red"/></svg>
@@ -258,12 +261,13 @@
         <a class="btn wa" data-feature="whatsapp" id="waBtn" target="_blank" rel="noopener" data-i18n="contact.wa"></a>
       </div>
       <form class="form light" id="contactForm" novalidate>
-        <label for="cName"><span data-i18n="form.name"></span><input id="cName" name="name" required></label>
-        <label for="cEmail"><span data-i18n="form.email"></span><input id="cEmail" name="email" type="email" required></label>
+        <label for="cName"><span data-i18n="form.name"></span><input id="cName" name="name" required autocomplete="name"></label>
+        <label for="cEmail"><span data-i18n="form.email"></span><input id="cEmail" name="email" type="email" required autocomplete="email"></label>
         <label for="cMsg"><span data-i18n="form.msg"></span><textarea id="cMsg" name="msg" rows="4" required></textarea></label>
         <button class="btn red" type="submit" data-i18n="form.send"></button>
         <p class="note" id="formNote" role="status"></p>
       </form>
+      <div class="form light form-alt" id="contactAlt" hidden></div>
     </div>
   </section>
 </main>
