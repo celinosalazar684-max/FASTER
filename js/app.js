@@ -38,24 +38,24 @@
       }).catch(function () {});
   }
 
-  /* ---------- Faixa de ambientes: scroller nativo com scroll-snap ----------
-     Sem clones nem animação. Quando o conteúdo transborda, o scroller ganha foco por teclado (setas)
-     e esbate só o lado em que ainda há itens (classes fade-l / fade-r). No desktop cabe tudo e nada disto liga. */
-  function initCats() {
-    var sc = $("#usesScroll"); if (!sc) return;
-    var raf = 0;
-    function update() {
-      raf = 0;
-      var max = sc.scrollWidth - sc.clientWidth, over = max > 1, x = Math.abs(sc.scrollLeft);
-      sc.classList.toggle("fade-l", over && x > 2);
-      sc.classList.toggle("fade-r", over && x < max - 2);
-      if (over) { sc.tabIndex = 0; sc.setAttribute("role", "region"); sc.setAttribute("aria-labelledby", "usesTitle"); }
-      else { sc.removeAttribute("tabindex"); sc.removeAttribute("role"); sc.removeAttribute("aria-labelledby"); }
+  /* ---------- Carrossel infinito de ambientes ----------
+     O HTML tem um só conjunto de ícones. Aqui repete-se o conjunto até um "grupo" ser mais largo do que o ecrã
+     e o grupo aparece duas vezes: a animação CSS desloca o trilho -50%, por isso a volta fecha sem falhas em qualquer largura. */
+  function buildMarquee() {
+    var box = $("#usesMarquee"); if (!box) return;
+    var ul = box.querySelector(".uses"), base = Array.prototype.slice.call(ul.children);
+    function build() {
+      Array.prototype.slice.call(ul.querySelectorAll('[aria-hidden="true"]')).forEach(function (li) { ul.removeChild(li); });
+      var setW = 0; base.forEach(function (li) { setW += li.getBoundingClientRect().width; });
+      if (!setW) return;
+      var reps = Math.max(1, Math.ceil(box.clientWidth / setW));          // conjuntos por grupo
+      for (var n = 1; n < reps * 2; n++) base.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); ul.appendChild(c); });
+      ul.style.setProperty("--dur", (reps * setW / 36).toFixed(1) + "s");  // velocidade constante (~36 px/s)
+      ul.classList.add("ready");
     }
-    function queue() { if (!raf) raf = requestAnimationFrame(update); }
-    sc.addEventListener("scroll", queue, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(queue).observe(sc); else window.addEventListener("resize", queue);
-    update();
+    build();
+    var w = window.innerWidth, tm;
+    window.addEventListener("resize", function () { if (window.innerWidth === w) return; w = window.innerWidth; clearTimeout(tm); tm = setTimeout(build, 200); });
   }
 
   /* ---------- Render ---------- */
@@ -247,10 +247,10 @@
     $$("main section[id]").forEach(function (s) { so.observe(s); });
   }
 
+  buildMarquee();
   var sm = store.get("faster.market"); if (sm && R[sm]) state.market = sm;
   state.lang = pickLang(state.market, store.get("faster.lang") || R[state.market].defaultLang);
   render();
-  initCats();                                    // depois do render: os nomes já têm texto e largura real
   if (window.FasterMotion) FasterMotion.init();
   (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(suggest);
 })();

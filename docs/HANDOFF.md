@@ -1,5 +1,7 @@
 # FASTER · Handoff do site (v13)
 
+> **Atenção (revertido):** a pedido do cliente, a v13 foi revertida e o site voltou ao estado da **v12** (commit `ce4b595`): faixa amarela com linha vermelha, círculos amarelos de contorno grosso e carrossel infinito. O código transcrito abaixo é o da v13 e já **não** corresponde ao site atual; os tokens `--c-*` e `docs/TOKENS.md` deixaram de existir.
+
 Documento de passagem do site de marca da **FASTER** (gel contra baratas, seringa de 10 g) para Moçambique e África do Sul, em português e inglês.
 
 - **Repositório:** `celinosalazar684-max/FASTER`, branch `claude/zealous-bohr-a3ol4i`, commit `f852083` (v13).
