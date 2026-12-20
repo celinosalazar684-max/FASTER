@@ -76,8 +76,8 @@ window.FASTER_I18N = {
     
     
     
-    "uses.kicker":"Onde usar","uses.title":"Ambientes sob ameaça","uses.sub":"Baratas não escolhem lugar. A FASTER protege-os.",
-    "u.home":"Casas","u.office":"Escritórios","u.shop":"Mercearias","u.rest":"Restaurantes","u.school":"Escolas","u.hosp":"Hospitais","u.more":"E outros ambientes sob ameaça",
+    "uses.title":"Ambientes sob ameaça",
+    "u.home":"Casas","u.office":"Escritórios","u.shop":"Mercearias","u.rest":"Restaurantes","u.school":"Escolas","u.hosp":"Hospitais",
     "gel.sub":"Gel para matar baratas · Seringa de 10 gramas",
     "gel.lead":"Rápida, silenciosa, poderosa, limpa e simples de usar.",
     "t.fast":"Rápida","t.quiet":"Silenciosa","t.strong":"Poderoso","t.clean":"Limpo","t.easy":"Simples de usar",
@@ -119,8 +119,8 @@ window.FASTER_I18N = {
     
     
     
-    "uses.kicker":"Where to use","uses.title":"Spaces under threat","uses.sub":"Cockroaches don't pick their spot. FASTER protects them all.",
-    "u.home":"Homes","u.office":"Offices","u.shop":"Grocery shops","u.rest":"Restaurants","u.school":"Schools","u.hosp":"Hospitals","u.more":"And other spaces under threat",
+    "uses.title":"Spaces under threat",
+    "u.home":"Homes","u.office":"Offices","u.shop":"Grocery shops","u.rest":"Restaurants","u.school":"Schools","u.hosp":"Hospitals",
     "gel.sub":"Cockroach killer gel · 10 gram syringe",
     "gel.lead":"Fast, quiet, powerful, clean and easy to use.",
     "t.fast":"Fast","t.quiet":"Quiet","t.strong":"Powerful","t.clean":"Clean","t.easy":"Easy to use",

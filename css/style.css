@@ -183,7 +183,6 @@ h1 span{display:inline-block}
 .uses li{display:grid;justify-items:center;gap:12px;text-align:center;font:700 1.15rem/1.1 var(--display);letter-spacing:var(--track-ui);text-transform:uppercase}
 .uses .ico{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
 .uses svg{width:54px;height:54px;fill:none;stroke:var(--sky-deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.more{margin:34px 0 0;font:italic 900 clamp(1.4rem,2.6vw,2rem)/1.05 var(--display);text-transform:uppercase;color:var(--yellow)}
 
 /* GEL: produto real (imagem do vídeo, baixa resolução) */
 .product-img{position:relative;display:block;width:min(66%,320px);height:auto;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}
@@ -432,7 +431,6 @@ h1 span{display:inline-block}
   transition:transform .28s cubic-bezier(.2,1.4,.4,1),box-shadow .28s}
 .uses .ico img{width:64px;height:64px}
 .uses li:hover .ico{transform:translateY(-4px) scale(1.1);box-shadow:0 12px 0 rgba(0,0,0,.25),0 0 0 8px rgba(255,221,0,.22),0 0 48px rgba(255,221,0,.75)}
-.more{color:var(--yellow)}
 @media (max-width:860px){.marquee .uses li{width:164px}.uses .ico{width:104px;height:104px}.uses .ico img{width:52px;height:52px}}
 
 /* ---------- GEL: destaque do produto ---------- */
@@ -458,3 +456,9 @@ h1 span{display:inline-block}
   .rv-on [data-stagger]:not(.in)>*{opacity:0;transform:translateY(26px) scale(.96)}
   .rv-on [data-stagger]>*{transition:opacity .5s ease calc(var(--i) * 70ms),transform .6s cubic-bezier(.2,.9,.3,1.15) calc(var(--i) * 70ms)}
 }
+
+/* ---- v10: Ambientes só com o carrossel (título mantido para leitores de ecrã) ---- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.only-carousel{padding:56px 0 48px}
+.only-carousel .marquee{margin-top:0}
+@media (max-width:860px){.only-carousel{padding:36px 0 30px}}
