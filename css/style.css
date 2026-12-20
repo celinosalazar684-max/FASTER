@@ -226,7 +226,7 @@ h1 span{display:inline-block}
 .marquee .uses li{flex:none;width:176px;padding:6px 0 18px}
 .uses .ico img{width:54px;height:54px;display:block}
 @media (prefers-reduced-motion:no-preference){
-  .marquee .uses{animation:uses-run 34s linear infinite}
+  .marquee .uses.ready{animation:uses-run var(--dur,34s) linear infinite}
   .marquee:hover .uses,.marquee:focus-within .uses{animation-play-state:paused}
 }
 @keyframes uses-run{to{transform:translateX(-50%)}}
@@ -462,3 +462,4 @@ h1 span{display:inline-block}
 .only-carousel{padding:56px 0 48px}
 .only-carousel .marquee{margin-top:0}
 @media (max-width:860px){.only-carousel{padding:36px 0 30px}}
+.only-carousel .marquee{-webkit-mask-image:none;mask-image:none}

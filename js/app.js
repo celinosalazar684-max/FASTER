@@ -38,6 +38,26 @@
       }).catch(function () {});
   }
 
+  /* ---------- Carrossel infinito de ambientes ----------
+     O HTML tem um só conjunto de ícones. Aqui repete-se o conjunto até um "grupo" ser mais largo do que o ecrã
+     e o grupo aparece duas vezes: a animação CSS desloca o trilho -50%, por isso a volta fecha sem falhas em qualquer largura. */
+  function buildMarquee() {
+    var box = $("#usesMarquee"); if (!box) return;
+    var ul = box.querySelector(".uses"), base = Array.prototype.slice.call(ul.children);
+    function build() {
+      Array.prototype.slice.call(ul.querySelectorAll('[aria-hidden="true"]')).forEach(function (li) { ul.removeChild(li); });
+      var setW = 0; base.forEach(function (li) { setW += li.getBoundingClientRect().width; });
+      if (!setW) return;
+      var reps = Math.max(1, Math.ceil(box.clientWidth / setW));          // conjuntos por grupo
+      for (var n = 1; n < reps * 2; n++) base.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); ul.appendChild(c); });
+      ul.style.setProperty("--dur", (reps * setW / 36).toFixed(1) + "s");  // velocidade constante (~36 px/s)
+      ul.classList.add("ready");
+    }
+    build();
+    var w = window.innerWidth, tm;
+    window.addEventListener("resize", function () { if (window.innerWidth === w) return; w = window.innerWidth; clearTimeout(tm); tm = setTimeout(build, 200); });
+  }
+
   /* ---------- Render ---------- */
   /* ---------- Imagens: espaços reservados (ver FASTER_IMAGES) ---------- */
   var PREVIEW = /[?&]slots=1/.test(location.search);
@@ -227,6 +247,7 @@
     $$("main section[id]").forEach(function (s) { so.observe(s); });
   }
 
+  buildMarquee();
   var sm = store.get("faster.market"); if (sm && R[sm]) state.market = sm;
   state.lang = pickLang(state.market, store.get("faster.lang") || R[state.market].defaultLang);
   render();
