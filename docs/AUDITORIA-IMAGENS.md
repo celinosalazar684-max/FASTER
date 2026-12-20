@@ -18,7 +18,7 @@ Repetições/desatualização: nenhuma imagem repetida; a mascote aparece em Hom
 - **Sistema de espaços de imagem** (`window.FASTER_IMAGES` em `js/config.js`). Um espaço sem imagem fica **oculto**: o site não mostra caixas vazias e o layout não parte. Para ativar: guardar o ficheiro em `assets/img/...` e preencher `src`. Para ver onde cada imagem entra: abrir o site com `?slots=1`.
 - **Ambientes sob ameaça:** cada cartão passa a ter fotografia própria (4:5) com o ícone sobreposto; sem foto, mantém o círculo com ícone.
 - **Novo bloco "Como utilizar":** 3 passos com imagem por passo. Texto provisório baseado apenas no que a embalagem indica (ler o rótulo, locais indicados, fora do alcance de crianças); a aprovar.
-- Preparados também: faixa de equipa em "Conheça a FASTER", duas imagens de aplicação no GEL FASTER, reunião em Parceiros, capas dos 3 vídeos por publicar.
+- Preparados também: duas imagens de aplicação no GEL FASTER, reunião em Parceiros, capas dos 3 vídeos por publicar.
 - Imagens carregam com `loading="lazy"`, `decoding="async"` e `object-fit:cover`; se um ficheiro falhar, o espaço volta a ocultar-se.
 
 ### Decisões de design (e porquê)
@@ -33,7 +33,6 @@ Ficheiros em `assets/img/<pasta>/`. WebP, máx. ~150 KB cada.
 
 | Espaço | Ficheiro | Tamanho | Conteúdo pretendido |
 |---|---|---|---|
-| `sobre-equipa` | `sobre/equipa-tecnicos.webp` | 1680×720 | Técnicos/equipa profissional |
 | `amb-casa` | `ambientes/casa.webp` | 800×1000 | Cozinha doméstica limpa |
 | `amb-escritorio` | `ambientes/escritorio.webp` | 800×1000 | Escritório/open space |
 | `amb-mercearia` | `ambientes/mercearia.webp` | 800×1000 | Mercearia/loja de bairro |
@@ -61,3 +60,5 @@ Elementos oficiais (substituição direta, sem mexer no layout): logótipo (`ass
 | (vazio) | | | | |
 
 Critérios: licença que permita uso comercial sem atribuição obrigatória (Unsplash License, Pexels License, Pixabay Content License ou CC0); sem marca de água; mínimo 1600 px no lado maior; sem rostos reconhecíveis associados a alegações sobre a empresa (as fotos de "equipa" são provisórias e não podem ser apresentadas como a equipa real da FASTER).
+
+> v9: a secção "Conheça a FASTER" (Missão, Visão, Valores) foi retirada a pedido do cliente, com o espaço `sobre-equipa`.

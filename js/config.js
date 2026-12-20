@@ -41,7 +41,6 @@ window.FASTER_VIDEOS = [
 /* Imagens do site. Para ativar uma imagem: guardar o ficheiro em "file" e escrever o mesmo caminho em "src".
    Enquanto "src" estiver vazio o espaço fica oculto e o layout não parte. Pré-visualizar espaços: abrir o site com ?slots=1 */
 window.FASTER_IMAGES = {
-  "sobre-equipa": { src: "", file: "assets/img/sobre/equipa-tecnicos.webp", alt: { pt: "Equipa de técnicos de controlo de pragas", en: "Pest control technicians team" }, spec: "1680x720 (21:9) · técnicos/equipa profissional, uniforme discreto" },
   "amb-casa": { src: "", file: "assets/img/ambientes/casa.webp", alt: { pt: "Cozinha de uma casa limpa", en: "Clean home kitchen" }, spec: "800x1000 (4:5) · cozinha doméstica" },
   "amb-escritorio": { src: "", file: "assets/img/ambientes/escritorio.webp", alt: { pt: "Escritório moderno", en: "Modern office" }, spec: "800x1000 (4:5) · escritório/open space" },
   "amb-mercearia": { src: "", file: "assets/img/ambientes/mercearia.webp", alt: { pt: "Interior de uma mercearia", en: "Grocery store interior" }, spec: "800x1000 (4:5) · mercearia/loja de bairro" },
@@ -71,15 +70,12 @@ window.FASTER_I18N = {
     "order.kicker":"Pedido rápido","order.title":"Faça o seu pedido","order.sub":"Preencha os dados e a mensagem do pedido segue por WhatsApp para confirmarmos consigo.","order.note":"Sem pagamento online nesta fase. O pedido é confirmado diretamente com a equipa.","order.phone":"Telefone","order.qty":"Quantidade","order.place":"Local de entrega","order.send":"Enviar pedido","order.msg":"Pedido FASTER",
     "how.kicker":"Como utilizar","how.title":"Aplicação simples, passo a passo","how.sub":"Resumo para uma utilização responsável.","how.s1":"Leia o rótulo","how.s1p":"Confira as instruções e precauções indicadas na embalagem antes de aplicar.","how.s2":"Aplique nos locais indicados","how.s2p":"Use pequenas quantidades, como indicado no rótulo.","how.s3":"Guarde em segurança","how.s3p":"Mantenha fora do alcance das crianças.","how.draft":"Texto provisório, a aprovar com as instruções oficiais do produto.",
     "trust.easy":"Fácil de aplicar","trust.places":"Para todos os ambientes","trust.attract":"Altamente atrativo para baratas","trust.brand":"Marca moçambicana","videos.prev":"Prevenção é a melhor solução!","nav.uses":"Ambientes","nav.howto":"Como utilizar",
-    "nav.home":"Início","nav.about":"Sobre nós","nav.gel":"GEL FASTER","nav.videos":"Conteúdos","nav.where":"Onde encontrar","nav.partner":"Parcerias","nav.contact":"Contactos","nav.buy":"Comprar Agora",
+    "nav.home":"Início","nav.gel":"GEL FASTER","nav.videos":"Conteúdos","nav.where":"Onde encontrar","nav.partner":"Parcerias","nav.contact":"Contactos","nav.buy":"Comprar Agora",
     "hero.l1":"Baratas?","hero.l2":"Deixa isso com a",
     "hero.p1":"Protegemos os seus espaços","hero.p2":"Eliminamos baratas","hero.p3":"Mais proteção, mais tranquilidade","hero.cta":"Conheça o produto",
-    "about.kicker":"Conheça a FASTER","about.title":"Uma marca feita para ser a primeira escolha.",
-    "about.p1":"A FASTER é uma marca de soluções para o controlo de baratas.",
-    "about.p2":"Queremos ser uma marca reconhecível, profissional e próxima, para famílias, empresas, estabelecimentos, distribuidores e revendedores.",
-    "about.quote":"Elas correm, mas não escapam.",
-    "about.m":"Missão","about.mp":"A definir com a equipa FASTER.","about.v":"Visão","about.vp":"A definir com a equipa FASTER.","about.val":"Valores","about.valp":"A definir com a equipa FASTER.",
-    "draft":"Textos provisórios, a validar.",
+    
+    
+    
     "uses.kicker":"Onde usar","uses.title":"Ambientes sob ameaça","uses.sub":"Baratas não escolhem lugar. A FASTER protege-os.",
     "u.home":"Casas","u.office":"Escritórios","u.shop":"Mercearias","u.rest":"Restaurantes","u.school":"Escolas","u.hosp":"Hospitais","u.more":"E outros ambientes sob ameaça",
     "gel.sub":"Gel para matar baratas · Seringa de 10 gramas",
@@ -103,7 +99,6 @@ window.FASTER_I18N = {
     "band.t1":"Não percas tempo.","band.t2":"Livra-te de vez das visitas indesejadas.","band.cta":"Falar connosco",
     "contact.kicker":"Contactos","contact.title":"Fale connosco","contact.sub":"Respondemos o mais depressa possível.","contact.wa":"Falar no WhatsApp","contact.soon":"Contactos deste mercado em preparação.",
     "form.name":"Nome","form.email":"Email","form.msg":"Mensagem","form.send":"Enviar mensagem",
-    
     "footer.rights":"Todos os direitos reservados.","footer.region":"Mercado","badge":"Mercado",
     "sug.to":"Parece que está em {c}. Ver o site para {c}?","sug.yes":"Sim","sug.no":"Manter"
   },
@@ -118,15 +113,12 @@ window.FASTER_I18N = {
     "order.kicker":"Quick order","order.title":"Place your order","order.sub":"Fill in your details and the order message is sent over WhatsApp so we can confirm with you.","order.note":"No online payment at this stage. Orders are confirmed directly with the team.","order.phone":"Phone","order.qty":"Quantity","order.place":"Delivery location","order.send":"Send order","order.msg":"FASTER order",
     "how.kicker":"How to use","how.title":"Simple application, step by step","how.sub":"A summary for responsible use.","how.s1":"Read the label","how.s1p":"Check the instructions and precautions on the pack before applying.","how.s2":"Apply where indicated","how.s2p":"Use small amounts, as shown on the label.","how.s3":"Store safely","how.s3p":"Keep out of the reach of children.","how.draft":"Provisional text, to be approved against the official product instructions.",
     "trust.easy":"Easy to apply","trust.places":"For every space","trust.attract":"Highly attractive to cockroaches","trust.brand":"Mozambican brand","videos.prev":"Prevention is the best solution!","nav.uses":"Spaces","nav.howto":"How to use",
-    "nav.home":"Home","nav.about":"About us","nav.gel":"GEL FASTER","nav.videos":"Content","nav.where":"Where to Buy","nav.partner":"Partners","nav.contact":"Contact","nav.buy":"Buy Now",
+    "nav.home":"Home","nav.gel":"GEL FASTER","nav.videos":"Content","nav.where":"Where to Buy","nav.partner":"Partners","nav.contact":"Contact","nav.buy":"Buy Now",
     "hero.l1":"Cockroaches?","hero.l2":"Leave it to",
     "hero.p1":"We protect your spaces","hero.p2":"We eliminate cockroaches","hero.p3":"More protection, more peace of mind","hero.cta":"Discover the product",
-    "about.kicker":"About FASTER","about.title":"A brand made to be the first choice.",
-    "about.p1":"FASTER is a brand of cockroach-control solutions.",
-    "about.p2":"We want to be a recognisable, professional and approachable brand for families, businesses, shops, distributors and resellers.",
-    "about.quote":"They run, but they can't escape.",
-    "about.m":"Mission","about.mp":"To be defined with the FASTER team.","about.v":"Vision","about.vp":"To be defined with the FASTER team.","about.val":"Values","about.valp":"To be defined with the FASTER team.",
-    "draft":"Draft copy, to be validated.",
+    
+    
+    
     "uses.kicker":"Where to use","uses.title":"Spaces under threat","uses.sub":"Cockroaches don't pick their spot. FASTER protects them all.",
     "u.home":"Homes","u.office":"Offices","u.shop":"Grocery shops","u.rest":"Restaurants","u.school":"Schools","u.hosp":"Hospitals","u.more":"And other spaces under threat",
     "gel.sub":"Cockroach killer gel · 10 gram syringe",
@@ -150,7 +142,6 @@ window.FASTER_I18N = {
     "band.t1":"Don't waste time.","band.t2":"Get rid of unwanted visitors for good.","band.cta":"Contact us",
     "contact.kicker":"Contact","contact.title":"Get in touch","contact.sub":"We reply as soon as we can.","contact.wa":"Chat on WhatsApp","contact.soon":"Contact details for this market are being prepared.",
     "form.name":"Name","form.email":"Email","form.msg":"Message","form.send":"Send message",
-    
     "footer.rights":"All rights reserved.","footer.region":"Market","badge":"Market",
     "sug.to":"It looks like you are in {c}. View the {c} site?","sug.yes":"Yes","sug.no":"Stay"
   }

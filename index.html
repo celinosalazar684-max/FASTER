@@ -22,7 +22,6 @@
     <a class="logo" href="#home" aria-label="FASTER"><img src="assets/logo-dark.png" alt="FASTER First Choice" width="120" height="53"></a>
     <nav class="nav" id="nav" aria-label="Menu">
       <a href="#home" data-i18n="nav.home"></a>
-      <a href="#about" data-i18n="nav.about"></a>
       <a href="#uses" data-i18n="nav.uses"></a>
       <a href="#gel" data-i18n="nav.gel"></a>
       <a href="#howto" data-i18n="nav.howto"></a>
@@ -46,8 +45,7 @@
 <main>
   <!-- HOME · amarelo energético · única secção com movimento -->
   <section class="hero env-yellow" id="home">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="lines" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"><div class="par"><div class="rays"></div></div><div class="glow"></div><div class="lines"></div><div class="dots"></div></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="region-tag"><span id="regionBadge"></span></p>
@@ -61,61 +59,47 @@
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="hero.p2"></span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3Zm0 0 4-7c1.6 0 2.4 1.1 2 2.6L12.5 10H19a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.7 20H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="hero.p3"></span></li>
         </ul>
-        <a class="btn red" href="#gel"><span data-i18n="hero.cta"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="hero-ctas">
+          <a class="btn red cta-hero" href="#gel"><span data-i18n="hero.cta"></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn ghost" href="#order" data-i18n="nav.buy"></a>
+        </div>
       </div>
       <div class="hero-mascot" id="heroMascot">
-        <img class="hero-product" src="assets/produto-gel.webp" alt="Seringa de gel FASTER Super Max Force" width="496" height="1176" decoding="async">
+        <div class="mascot-shadow" aria-hidden="true"></div>
         <div class="mascot-move">
-          <img class="mascot-img" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 80vw, 430px" alt="Mascote FASTER com o polegar para cima" width="998" height="1536" fetchpriority="high">
+          <div class="mascot-enter">
+            <div class="mascot-rig">
+              <img class="mascot-img" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 86vw, 560px" width="998" height="1536" alt="Mascote FASTER com o polegar para cima" fetchpriority="high">
+              <img class="mascot-layer cape" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 86vw, 560px" width="998" height="1536" alt="" aria-hidden="true">
+              <img class="mascot-layer hand" src="assets/mascote-3d-640.webp" srcset="assets/mascote-3d-640.webp 624w, assets/mascote-3d.webp 998w" sizes="(max-width:860px) 86vw, 560px" width="998" height="1536" alt="" aria-hidden="true">
+              <span class="mascot-shine" aria-hidden="true"></span>
+            </div>
+          </div>
         </div>
+        <div class="product-par"><div class="product-float"><img class="hero-product" src="assets/produto-gel.webp" alt="Seringa de gel FASTER Super Max Force" width="496" height="1176" decoding="async"></div></div>
       </div>
     </div>
   </section>
-  <div class="trust" role="list"><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3Zm0 0 4-7c1.6 0 2.4 1.1 2 2.6L12.5 10H19a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.7 20H7"/></svg><span data-i18n="trust.easy"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></svg><span data-i18n="trust.places"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span data-i18n="trust.attract"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Zm-3 9 2.2 2.2L15.5 10"/></svg><span data-i18n="trust.brand"></span></div></div>
-  <svg class="divider" style="--from:#ffc400;--to:#fffbea" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
-
-  <!-- CONHEÇA A FASTER · claro institucional -->
-  <section id="about" class="section env-light">
-    <div class="soft-blob" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="two top">
-        <div>
-          <p class="kicker" data-i18n="about.kicker"></p>
-          <h2 data-i18n="about.title"></h2>
-        </div>
-        <div>
-          <p class="big" data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-          <p class="quote" data-i18n="about.quote"></p>
-        </div>
-      </div>
-      <figure class="slot r-21x9 wide" data-slot="sobre-equipa" hidden></figure>
-      <div class="pillars">
-        <article><h3 data-i18n="about.m"></h3><p data-i18n="about.mp"></p></article>
-        <article><h3 data-i18n="about.v"></h3><p data-i18n="about.vp"></p></article>
-        <article><h3 data-i18n="about.val"></h3><p data-i18n="about.valp"></p></article>
-      </div>
-      <p class="draft" data-i18n="draft"></p>
-    </div>
-  </section>
-  <svg class="divider" style="--from:#fffbea;--to:#0b62c4" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="yellow"/></svg>
+  <div class="trust" role="list" data-stagger><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3Zm0 0 4-7c1.6 0 2.4 1.1 2 2.6L12.5 10H19a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 17.7 20H7"/></svg><span data-i18n="trust.easy"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"/></svg><span data-i18n="trust.places"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span data-i18n="trust.attract"></span></div><div class="trust-i" role="listitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Zm-3 9 2.2 2.2L15.5 10"/></svg><span data-i18n="trust.brand"></span></div></div>
+  <svg class="divider" style="--from:#ffc400;--to:#062f6b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="red"/></svg>
 
   <!-- ONDE USAR · azul de apoio (referência: vídeo oficial) -->
-  <section id="uses" class="section env-sky">
+  <section id="uses" class="section env-sky loop-zone">
     <div class="wrap">
       <p class="kicker" data-i18n="uses.kicker"></p>
       <h2 data-i18n="uses.title"></h2>
       <p class="sub" data-i18n="uses.sub"></p>
-      <div class="marquee" role="group" aria-label="Ambientes"><ul class="uses"><li><span class="ph" data-slot="amb-casa" hidden></span><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li><span class="ph" data-slot="amb-escritorio" hidden></span><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li><span class="ph" data-slot="amb-mercearia" hidden></span><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li><span class="ph" data-slot="amb-restaurante" hidden></span><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li><span class="ph" data-slot="amb-escola" hidden></span><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li><span class="ph" data-slot="amb-hospital" hidden></span><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-casa" hidden></span><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-escritorio" hidden></span><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-mercearia" hidden></span><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-restaurante" hidden></span><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-escola" hidden></span><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-hospital" hidden></span><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li></ul></div>
+      <div class="marquee" role="group" aria-label="Ambientes"><ul class="uses" data-stagger><li><span class="ph" data-slot="amb-casa" hidden></span><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li><span class="ph" data-slot="amb-escritorio" hidden></span><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li><span class="ph" data-slot="amb-mercearia" hidden></span><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li><span class="ph" data-slot="amb-restaurante" hidden></span><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li><span class="ph" data-slot="amb-escola" hidden></span><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li><span class="ph" data-slot="amb-hospital" hidden></span><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-casa" hidden></span><span class="ico"><img src="assets/icons/casa.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.home"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-escritorio" hidden></span><span class="ico"><img src="assets/icons/escritorio.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.office"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-mercearia" hidden></span><span class="ico"><img src="assets/icons/mercearia.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.shop"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-restaurante" hidden></span><span class="ico"><img src="assets/icons/restaurante.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.rest"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-escola" hidden></span><span class="ico"><img src="assets/icons/escola.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.school"></span></li><li aria-hidden="true"><span class="ph" data-slot="amb-hospital" hidden></span><span class="ico"><img src="assets/icons/hospital.svg" alt="" width="54" height="54" loading="lazy"></span><span data-i18n="u.hosp"></span></li></ul></div>
       <p class="more" data-i18n="u.more"></p>
     </div>
   </section>
-  <svg class="divider" style="--from:#0b62c4;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="yellow"/></svg>
+  <svg class="divider" style="--from:#0a56b0;--to:#0b0b0b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="yellow"/></svg>
 
   <!-- GEL FASTER · estúdio escuro -->
-  <section id="gel" class="section env-studio">
+  <section id="gel" class="section env-studio loop-zone">
     <div class="wrap two">
-      <div class="product-stage">
+      <div class="product-stage" data-reveal>
+        <svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 0 112 62 158 18 132 76 200 62 142 100 200 138 132 124 158 182 112 138 100 200 88 138 42 182 68 124 0 138 58 100 0 62 68 76 42 18 88 62Z"/></svg>
         <div class="halo" aria-hidden="true"></div>
         <div class="ring" aria-hidden="true"></div>
         <img class="product-img" src="assets/produto-gel.webp" alt="Embalagem do GEL FASTER Super Max Force, seringa de 10 gramas" width="496" height="1176" loading="lazy" decoding="async">
@@ -125,12 +109,12 @@
         <h2>GEL FASTER</h2>
         <p class="sub light" data-i18n="gel.sub"></p>
         <p class="big" data-i18n="gel.lead"></p>
-        <ul class="tags">
+        <ul class="tags" data-stagger>
           <li data-i18n="t.fast"></li><li data-i18n="t.quiet"></li><li data-i18n="t.strong"></li><li data-i18n="t.clean"></li><li data-i18n="t.easy"></li>
         </ul>
         <div class="days"><span class="num">3</span><span class="lab" data-i18n="gel.days"></span><span class="dn" data-i18n="gel.daysnote"></span></div>
         <h3 class="advt" data-i18n="gel.advt"></h3>
-        <ul class="adv">
+        <ul class="adv" data-stagger>
           <li data-i18n="adv.1"></li><li data-i18n="adv.2"></li><li data-i18n="adv.3"></li><li data-i18n="adv.4"></li><li data-i18n="adv.5"></li><li data-i18n="adv.6"></li><li data-i18n="adv.7"></li>
         </ul>
         <div class="slots-2"><figure class="slot r-4x3" data-slot="gel-aplicacao-1" hidden></figure><figure class="slot r-4x3" data-slot="gel-aplicacao-2" hidden></figure></div>
@@ -169,7 +153,7 @@
       <p class="kicker" data-i18n="how.kicker"></p>
       <h2 data-i18n="how.title"></h2>
       <p class="sub" data-i18n="how.sub"></p>
-      <ol class="steps">
+      <ol class="steps" data-stagger>
         <li><figure class="slot r-4x3" data-slot="uso-1" hidden></figure><span class="n">1</span><h3 data-i18n="how.s1"></h3><p data-i18n="how.s1p"></p></li>
         <li><figure class="slot r-4x3" data-slot="uso-2" hidden></figure><span class="n">2</span><h3 data-i18n="how.s2"></h3><p data-i18n="how.s2p"></p></li>
         <li><figure class="slot r-4x3" data-slot="uso-3" hidden></figure><span class="n">3</span><h3 data-i18n="how.s3"></h3><p data-i18n="how.s3p"></p></li>
@@ -185,7 +169,7 @@
       <h2 data-i18n="videos.title"></h2>
       <p class="sub" data-i18n="videos.sub"></p>
       <div class="chips" id="videoChips" role="group" aria-label="Categorias"></div>
-      <div class="video-grid" id="videoGrid"></div>
+      <div class="video-grid" id="videoGrid" data-stagger></div>
       <p class="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span data-i18n="videos.prev"></span></p>
     </div>
   </section>
@@ -212,7 +196,7 @@
     <div class="wrap narrow"><h2 data-i18n="where.nt"></h2><p class="sub" data-i18n="where.np"></p>
       <a class="btn red" href="#contact" data-i18n="where.cta"></a></div>
   </section>
-  <svg class="divider" data-feature="partner" style="--from:#f3f1e8;--to:#fedf04" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="black"/></svg>
+  <svg class="divider" data-feature="partner" style="--from:#f3f1e8;--to:#ffdd00" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 100 0v10Z" class="to"/><path d="M0 10 100 0v1.6L0 10Z" class="black"/></svg>
 
   <!-- SEJA NOSSO PARCEIRO · amarelo plano + preto -->
   <section id="partner" class="section env-partner" data-feature="partner">
@@ -221,7 +205,7 @@
         <p class="kicker" data-i18n="partner.kicker"></p>
         <h2 data-i18n="partner.title"></h2>
         <p class="big" data-i18n="partner.lead"></p>
-        <ul class="ticks"><li data-i18n="partner.b1"></li><li data-i18n="partner.b2"></li><li data-i18n="partner.b3"></li></ul>
+        <ul class="ticks" data-stagger><li data-i18n="partner.b1"></li><li data-i18n="partner.b2"></li><li data-i18n="partner.b3"></li></ul>
         <figure class="slot r-3x2" data-slot="parceiros-reuniao" hidden></figure>
         <div class="thumbs"><img src="assets/mascote-3d-640.webp" alt="" width="624" height="960" loading="lazy" decoding="async"></div>
       </div>
@@ -238,7 +222,7 @@
       <div class="form form-alt" id="partnerAlt" hidden></div>
     </div>
   </section>
-  <svg class="divider" style="--from:#fedf04;--to:#0e0e0e" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="red"/></svg>
+  <svg class="divider" style="--from:#ffdd00;--to:#0e0e0e" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 100 10H0Z" class="to"/><path d="M0 0 100 10V8.4L0 0Z" class="red"/></svg>
 
   <!-- FAIXA DE AÇÃO · frases do vídeo oficial -->
   <section class="band">
